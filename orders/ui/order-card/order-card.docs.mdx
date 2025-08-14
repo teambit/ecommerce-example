@@ -1,0 +1,71 @@
+---
+description: A card component that displays order details, such as order ID, order date, order total, and order status. Includes a link to the order details page.
+labels: [card, order, details]
+---
+
+## Basic Usage
+
+This example shows the basic usage of the `OrderCard` component with mock data.
+
+```jsx
+<MemoryRouter>
+  <OrderCard 
+    order={{
+      id: '1234567890',
+      orderDate: '2024-04-25T10:00:00.000Z',
+      total: 149.99,
+      itemCount: 2,
+      status: 'CONFIRMED',
+      shippingAddress: {
+        city: 'New York',
+        state: 'NY'
+      }
+    }} 
+  />
+</MemoryRouter>
+```
+
+## Order Card with Details Link
+
+This example demonstrates how to use the `OrderCard` component with a custom details URL.
+
+```jsx
+<MemoryRouter>
+  <OrderCard 
+    order={{
+      id: '1234567890',
+      orderDate: '2024-04-25T10:00:00.000Z',
+      total: 149.99,
+      itemCount: 2,
+      status: 'PROCESSING',
+      shippingAddress: {
+        city: 'Los Angeles',
+        state: 'CA'
+      }
+    }}
+    detailsUrlPattern="/orders/{id}" 
+  />
+</MemoryRouter>
+```
+
+## Order Card with View Details Action
+
+This example shows how to use the `OrderCard` component with a custom `onViewDetails` function.
+
+```jsx
+<MemoryRouter>
+  <OrderCard 
+    order={{
+      id: '1234567890',
+      orderDate: '2024-04-25T10:00:00.000Z',
+      total: 149.99,
+      itemCount: 2,
+      status: 'DELIVERED',
+      shippingAddress: {
+        city: 'Chicago',
+        state: 'IL'
+      }
+    }}
+    onViewDetails={(orderId) => alert(`View details for order ${orderId}`)}
+  />
+</MemoryRouter>

@@ -1,0 +1,67 @@
+---
+labels: [cart, item, e-commerce]
+description: A CartItem entity with properties such as product ID, quantity, and item total.
+---
+
+A component for a CartItem entity, supports serialization and de-serialization of CartItem objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { CartItem } from '@acme/cart.cart-item';
+
+const cartItem = CartItem.from({
+  id: '123',
+  productId: '456',
+  quantity: 2,
+  price: 25.0
+});
+```
+
+## Mock data
+
+You can use cart item mock data for development and testing purposes using the `mockCartItem` API.
+
+```ts
+import { mockCartItem } from '@acme/cart.cart-item';
+
+const cartItem = mockCartItem();
+console.log(cartItem);
+```
+
+## Calculate total price
+
+You can calculate the total price of a cart item using the `total` getter.
+
+```ts
+import { CartItem } from '@acme/cart.cart-item';
+
+const cartItem = CartItem.from({
+  id: '123',
+  productId: '456',
+  quantity: 3,
+  price: 10.0
+});
+
+console.log(cartItem.total); // Output: 30
+```
+
+## Serialize a CartItem instance
+
+You can serialize a CartItem instance into a plain object using the `toObject` method.
+
+```ts
+import { CartItem } from '@acme/cart.cart-item';
+
+const cartItem = CartItem.from({
+  id: '789',
+  productId: 'abc',
+  quantity: 1,
+  price: 50.0
+});
+
+const plainObject = cartItem.toObject();
+console.log(plainObject);

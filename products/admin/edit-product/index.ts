@@ -1,0 +1,1 @@
+export { EditProduct } from './edit-product.js';

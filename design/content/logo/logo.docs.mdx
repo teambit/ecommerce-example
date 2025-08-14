@@ -1,0 +1,42 @@
+---
+description: A versatile and brand-conscious logo component tailored for the sports shoes e-commerce platform.
+labels: [logo, brand, image]
+---
+
+## Component Usage
+
+Use the `Logo` component to display your brand's logo, name, and slogan. It adapts to different presentation needs, with options for customization and a minimal logo display.
+
+```jsx
+<Logo />
+```
+
+### Custom Brand Logo
+
+Customize the logo with your brand's name and slogan.
+
+```jsx
+<Logo name="SneakersHub" slogan="Step into Greatness" />
+```
+
+### Minimal Logo
+
+Display the logo without any text, useful for compact layouts.
+
+```jsx
+<Logo minimal size={60} />
+```
+
+### Logo With Navigation
+
+Integrate the logo with navigation links for a seamless user experience.
+
+```jsx
+<div style={{ display: 'flex', alignItems: 'center', gap: '24px', padding: '16px', background: 'var(--colors-surface-primary)', borderRadius: 'var(--borders-radius-medium)' }}>
+  <Logo href="/" size={50} />
+  <div style={{ display: 'flex', gap: '16px' }}>
+    <Link href="/shoes">Shoes</Link>
+    <Link href="/collections">Collections</Link>
+    <Link href="/sale">Sale</Link>
+  </div>
+</div>

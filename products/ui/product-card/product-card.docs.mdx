@@ -1,0 +1,96 @@
+---
+description: A product card component for displaying sports shoes products with image, title, price, and description.
+labels: [ecommerce, card, product]
+---
+
+## Component Usage
+
+The `ProductCard` component is designed to showcase sports shoes products with key details like image, title, price, and a brief description. It also includes an "Add to Cart" button and a link to the full product page.
+
+### Basic Example
+
+This example demonstrates the basic usage of the `ProductCard` component with a sample product.
+
+```jsx
+<MemoryRouter>
+  <ShopOnlineTheme>
+    <div style={{ width: '320px' }}>
+      <ProductCard 
+        product={{
+          id: "1",
+          name: "Air Zoom Runner",
+          description: "Lightweight and responsive running shoes with exceptional cushioning for long-distance comfort.",
+          price: 129.99,
+          imageUrl: "https://images.unsplash.com/photo-1615290643080-e379930bf0cb?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw0fHxydW5uaW5nJTIwc2hvZXN8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1OTY5Nnww&ixlib=rb-4.0.3"
+        }} 
+        onAddToCart={(product) => console.log('Added to cart:', product.name)}
+      />
+    </div>
+  </ShopOnlineTheme>
+</MemoryRouter>
+```
+
+### Discounted Product Example
+
+This example showcases a product card with a discount badge and original price displayed.
+
+```jsx
+<MemoryRouter>
+  <ShopOnlineTheme>
+    <div style={{ width: '320px' }}>
+      <ProductCard 
+        product={{
+          id: "2",
+          name: "React Elite Basketball Shoes",
+          description: "High-performance basketball shoes with enhanced ankle support and grip for quick directional changes on the court.",
+          price: 159.99,
+          imageUrl: "https://images.unsplash.com/photo-1662410945107-e3e6927e828d?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwyfHxydW5uaW5nJTIwc2hvZXN8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1OTY5Nnww&ixlib=rb-4.0.3"
+        }}
+        onClick={() => console.log('Card clicked')} 
+        onAddToCart={(product) => console.log('Added to cart:', product.name)}
+      />
+    </div>
+  </ShopOnlineTheme>
+</MemoryRouter>
+```
+
+### Product Card Grid Example
+
+This example demonstrates how to display multiple product cards in a grid layout.
+
+```jsx
+<MemoryRouter>
+  <ShopOnlineTheme>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', maxWidth: '1000px' }}>
+      {[
+        {
+          id: "1",
+          name: "Ultra Boost Training",
+          description: "Advanced training shoes designed for maximum performance during intensive workout sessions.",
+          price: 189.99,
+          imageUrl: "https://images.unsplash.com/photo-1604888989902-6c8d8617e02a?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwzfHxydW5uaW5nJTIwc2hvZXN8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1OTY5Nnww&ixlib=rb-4.0.3"
+        },
+        {
+          id: "2",
+          name: "Pro Comfort Lifestyle",
+          description: "Stylish and comfortable everyday wear shoes with modern design elements.",
+          price: 99.99,
+          imageUrl: "https://images.unsplash.com/photo-1604888989902-6c8d8617e02a?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwzfHxydW5uaW5nJTIwc2hvZXN8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1OTY5Nnww&ixlib=rb-4.0.3"
+        },
+        {
+          id: "3",
+          name: "Street Runner Pro",
+          description: "Urban-inspired running shoes with bold design and premium cushioning.",
+          price: 149.99,
+          imageUrl: "https://images.unsplash.com/photo-1650776943645-827406367549?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw1fHxydW5uaW5nJTIwc2hvZXN8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1OTY5Nnww&ixlib=rb-4.0.3"
+        }
+      ].map(product => (
+        <ProductCard 
+          key={product.id}
+          product={product}
+          onAddToCart={(product) => console.log(`Added ${product.name} to cart`)}
+        />
+      ))}
+    </div>
+  </ShopOnlineTheme>
+</MemoryRouter>

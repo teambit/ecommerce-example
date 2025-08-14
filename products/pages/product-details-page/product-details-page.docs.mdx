@@ -1,0 +1,55 @@
+---
+description: Displays detailed information about a specific product, including its image, name, description, price, and an add to cart button. It supports additional tabs for displaying extra product information.
+labels: [product, details, page, e-commerce]
+---
+
+## Component Usage
+
+The `ProductDetailsPage` component fetches and displays comprehensive details for a given product. It enhances the user experience by presenting product information clearly and engagingly, with options to add the product to the cart and explore additional details via tabs.
+
+### Basic Product Details
+
+This example demonstrates the basic usage of the `ProductDetailsPage` component. It fetches the product details based on the provided `productId` and displays them.
+
+```jsx
+<ProductDetailsPage productId="123" />
+```
+
+### Product Details with Custom Tabs
+
+This example showcases how to add custom tabs to the `ProductDetailsPage`. Each tab can display different types of information, such as specifications, reviews, or related products.
+
+```jsx
+const customTabs = [
+  {
+    id: 'specifications',
+    label: 'Specifications',
+    component: ({ product }) => (
+      <div>
+        <h3>Specifications</h3>
+        <p>Material: Premium Leather</p>
+        <p>Sole: Rubber</p>
+      </div>
+    ),
+  },
+  {
+    id: 'reviews',
+    label: 'Reviews',
+    component: ({ product }) => (
+      <div>
+        <h3>Reviews</h3>
+        <p>This product is great!</p>
+      </div>
+    ),
+  },
+];
+
+<ProductDetailsPage productId="123" tabs={customTabs} />
+```
+
+### Handling Loading and Error States
+
+The component handles loading and error states gracefully. When the product data is being fetched, a loading message is displayed. If an error occurs or the product is not found, an appropriate error message is shown.
+
+```jsx
+<ProductDetailsPage productId="nonExistentId" />

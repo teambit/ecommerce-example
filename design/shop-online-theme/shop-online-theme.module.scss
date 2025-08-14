@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+.shopOnlineTheme {
+  // Apply the default font family to all children
+  font-family: var(--typography-font-family);
+
+  // Apply the theme background color
+  background-color: var(--colors-surface-background);
+  
+  // Ensure smooth transitions when theme changes
+  transition: var(--interactions-transitions-property-all) var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-in-out);
+  
+  // Ensure full height application
+  min-height: 100vh;
+  
+  // Set default text color
+  color: var(--colors-text-primary);
+}
+
+:global {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+}

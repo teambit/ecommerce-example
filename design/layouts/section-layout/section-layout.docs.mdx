@@ -1,0 +1,77 @@
+---
+description: A flexible section layout component for structuring content with optional title, subtitle, caption, and customizable styles.
+labels: [layout, section, container]
+---
+
+## Component Usage
+
+The `SectionLayout` component is designed to create distinct sections on a page, enhancing content presentation with optional titles, subtitles, and captions. It supports various styling options, including background colors and text alignment.
+
+### Basic Section Layout
+
+This example demonstrates the basic usage of the `SectionLayout` component with a title and subtitle.
+
+```jsx
+<SectionLayout 
+  title="Featured Products"
+  subtitle="Discover our selection of premium sports shoes designed for performance and style"
+>
+  <div style={{ padding: '20px', backgroundColor: 'var(--colors-surface-primary)', borderRadius: 'var(--borders-radius-medium)' }}>
+    This is the main content area of the section where products would be displayed.
+  </div>
+</SectionLayout>
+```
+
+### Centered Section with Caption
+
+This example shows how to center the content within the `SectionLayout` and include a caption above the title.
+
+```jsx
+<SectionLayout 
+  title="Summer Collection"
+  subtitle="Beat the heat with our breathable and lightweight running shoes perfect for summer training"
+  caption="New Arrivals"
+  align="center"
+>
+  <div style={{ 
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+    gap: '20px',
+    padding: '10px'
+  }}>
+    {Array.from({ length: 3 }).map((_, i) => (
+      <div key={i} style={{ 
+        padding: '20px', 
+        backgroundColor: 'var(--colors-surface-primary)', 
+        borderRadius: 'var(--borders-radius-medium)',
+        boxShadow: 'var(--effects-shadows-small)'
+      }}>
+        Product Card {i + 1}
+      </div>
+    ))}
+  </div>
+</SectionLayout>
+```
+
+### Section with Primary Background
+
+This example demonstrates how to apply a primary background color to the `SectionLayout`, which is useful for highlighting specific sections.
+
+```jsx
+<SectionLayout 
+  title="Join Our Exclusive Club"
+  subtitle="Get early access to limited editions and special discounts on premium sports footwear"
+  background="primary"
+  align="center"
+>
+  <div style={{ 
+    maxWidth: '600px',
+    margin: '0 auto',
+    padding: '30px', 
+    backgroundColor: 'rgba(255, 255, 255, 0.1)', 
+    borderRadius: 'var(--borders-radius-large)',
+    border: '1px solid rgba(255, 255, 255, 0.2)'
+  }}>
+    Sign up now and receive 15% off your first purchase
+  </div>
+</SectionLayout>

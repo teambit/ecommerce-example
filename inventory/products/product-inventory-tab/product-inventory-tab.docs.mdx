@@ -1,0 +1,36 @@
+---
+description: Displays inventory information for a specific product, including stock levels and update options.
+labels: [inventory, product, tab]
+---
+
+## Basic Usage
+
+The `ProductInventoryTab` component fetches and displays inventory data for a given product ID. It includes the product name, stock level, and options to update the quantity.
+
+```jsx
+<ProductInventoryTab
+  productId="shoe-123"
+  product={{ id: 'shoe-123', name: 'Running Shoes', price: 99.99 }}
+/>
+```
+
+## Loading State
+
+While fetching inventory data, the component displays a loading message.
+
+```jsx
+<ProductInventoryTab
+ productId="shoe-456"
+ product={{ id: 'shoe-456', name: 'Basketball Shoes', price: 129.99 }}
+/>
+```
+
+## Empty Inventory
+
+If no inventory items are found for the specified product, the component displays a message indicating that no data is available.
+
+```jsx
+<ProductInventoryTab
+  productId="shoe-789"
+  product={{ id: 'shoe-789', name: 'Soccer Cleats', price: 89.99 }}
+/>

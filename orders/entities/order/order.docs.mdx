@@ -1,0 +1,80 @@
+---
+labels: ['order', 'entity']
+description: 'Represents an order entity with details like order ID, user ID, order date, addresses, status, and items.'
+---
+
+The `Order` component represents a customer order, including details such as the order ID, user information, shipping and billing addresses, order total, status, and a list of order items. It provides methods for calculating the total number of items in the order and determining if the order is finalized.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { Order } from '@shop-online/orders.entities.order';
+
+// Example usage: Creating an order from a plain object
+const order = Order.from({
+  id: '123',
+  userId: 'user123',
+  orderDate: new Date().toISOString(),
+  shippingAddress: {
+    street: '123 Main St',
+    city: 'Anytown',
+    state: 'CA',
+    zip: '90210',
+    country: 'USA'
+  },
+  billingAddress: {
+    street: '123 Main St',
+    city: 'Anytown',
+    state: 'CA',
+    zip: '90210',
+    country: 'USA'
+  },
+  total: 100,
+  status: 'PENDING',
+  items: [],
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString()
+});
+
+console.log(order);
+```
+
+## Mock data
+
+You can use mock order data for development and testing purposes using the `mockOrder` API.
+
+```ts
+import { mockOrder } from '@shop-online/orders.entities.order';
+
+const order = mockOrder();
+console.log(order);
+```
+
+### Displaying Order Details
+
+Displaying order details, including shipping and billing addresses, order date, and total amount.
+
+```ts
+import { mockOrder } from '@shop-online/orders.entities.order';
+
+const order = mockOrder();
+
+console.log(`Order ID: ${order.id}`);
+console.log(`Order Date: ${order.orderDate}`);
+console.log(`Shipping Address: ${order.shippingAddress.street}, ${order.shippingAddress.city}`);
+console.log(`Total: $${order.total}`);
+```
+
+### Checking Order Status
+
+Demonstrates how to check the order status and determine if it is finalized.
+
+```ts
+import { mockOrder, OrderStatus } from '@shop-online/orders.entities.order';
+
+const order = mockOrder({ status: OrderStatus.DELIVERED });
+
+console.log(`Order Status: ${order.status}`);
+console.log(`Is Order Finalized: ${order.isFinalized}`);

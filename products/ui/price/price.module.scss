@@ -1,0 +1,36 @@
+.priceContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  font-family: var(--typography-font-family);
+  font-weight: var(--typography-font-weight-semi-bold);
+  font-size: var(--typography-sizes-body-default);
+  line-height: var(--typography-line-height-base);
+  color: var(--colors-text-primary);
+}
+
+.price {
+  display: inline-block;
+}
+
+.discounted {
+  color: var(--colors-status-positive-default);
+}
+
+.originalPrice {
+  text-decoration: line-through;
+  color: var(--colors-text-secondary);
+  font-size: var(--typography-sizes-body-small);
+  font-weight: var(--typography-font-weight-regular);
+  margin-right: var(--spacing-xs);
+}
+
+@media (max-width: 480px) {
+  .priceContainer {
+    font-size: var(--typography-sizes-body-small);
+  }
+  
+  .originalPrice {
+    font-size: var(--typography-sizes-caption-default);
+  }
+}

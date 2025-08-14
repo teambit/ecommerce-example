@@ -1,0 +1,123 @@
+---
+labels: [inventory, item, entity]
+description: A component for an inventory item, including properties such as product ID, quantity in stock, location, and reorder level.
+---
+
+A component for managing inventory items, allowing you to track product details, stock levels, and reordering needs.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { InventoryItem } from '@acme/acme.inventory.inventory-item';
+
+const item = new InventoryItem(
+  '123',
+  '456',
+  'Test Item',
+  'A test item',
+  10,
+  5,
+  'location',
+  2,
+  '789'
+);
+```
+
+## Usage examples
+
+### Creating an Inventory Item
+
+Demonstrates how to create a new `InventoryItem` instance with specific details.
+
+```ts
+import { InventoryItem } from '@acme/acme.inventory.inventory-item';
+
+const newItem = new InventoryItem(
+  'item001',
+  'product001',
+  'Basic T-Shirt',
+  'A simple, comfortable t-shirt',
+  15.99,
+  100,
+  'Warehouse A',
+  20,
+  'supplier001'
+);
+
+console.log(newItem.name); // Output: Basic T-Shirt
+console.log(newItem.stockLevel); // Output: 100
+```
+
+### Checking Reorder Status
+
+Shows how to use the `needsReorder` property to determine if an item needs to be reordered.
+
+```ts
+import { InventoryItem } from '@acme/acme.inventory.inventory-item';
+
+const lowStockItem = new InventoryItem(
+  'item002',
+  'product002',
+  'Fancy Pants',
+  'Stylish pants for any occasion',
+  59.99,
+  15,
+  'Warehouse B',
+  30,
+  'supplier002'
+);
+
+console.log(lowStockItem.needsReorder); // Output: true (because stockLevel < reorderLevel)
+
+const sufficientStockItem = new InventoryItem(
+    'item003',
+    'product003',
+    'Cool Cap',
+    'Keeps the sun out of your eyes',
+    20.00,
+    50,
+    'Warehouse C',
+    10,
+    'supplier003'
+  );
+  
+  console.log(sufficientStockItem.needsReorder); // Output: false (because stockLevel > reorderLevel)
+```
+
+### Serializing to a Plain Object
+
+Demonstrates how to serialize an `InventoryItem` instance into a plain JavaScript object for storage or transmission.
+
+```ts
+import { InventoryItem } from '@acme/acme.inventory.inventory-item';
+
+const itemToSerialize = new InventoryItem(
+  'item004',
+  'product004',
+  'Awesome Socks',
+  'Keeps your feet warm and dry',
+  9.99,
+  200,
+  'Warehouse A',
+  50,
+  'supplier004'
+);
+
+const plainObject = itemToSerialize.toObject();
+console.log(plainObject);
+/*
+Output:
+{
+  id: 'item004',
+  productId: 'product004',
+  name: 'Awesome Socks',
+  description: 'Keeps your feet warm and dry',
+  price: 9.99,
+  stockLevel: 200,
+  location: 'Warehouse A',
+  reorderLevel: 50,
+  supplierId: 'supplier004'
+}
+*/

@@ -1,0 +1,29 @@
+---
+description: Displays search results with filtering and sorting options.
+labels: [search, page, results, filter, sort]
+---
+
+The `SearchPage` component provides a user interface for displaying search results, along with filtering and sorting capabilities. It integrates with the `useSearch` hook to fetch search results based on a query and presents them in a list format.
+
+## Basic Usage
+
+The `SearchPage` component fetches search results based on the query parameter in the URL. It displays a list of results, along with options to filter and sort the results.
+
+```jsx
+<SearchPage />
+```
+
+## Filtering Search Results
+
+The component allows users to filter search results based on categories, price ranges, and sizes. The `SearchFilters` component provides the UI for these filters, and the `SearchPage` component applies these filters to the search results.
+
+```jsx
+<SearchPage />
+```
+
+## Sorting Search Results
+
+Users can sort the search results based on relevance, price (low to high or high to low), newest, and name (A-Z or Z-A). The `SearchPage` component provides a dropdown menu to select the sorting option, and the results are updated accordingly.
+
+```jsx
+<SearchPage />

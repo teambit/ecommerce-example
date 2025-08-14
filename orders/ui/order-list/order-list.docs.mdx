@@ -1,0 +1,46 @@
+---
+description: Displays a list of orders in a visually appealing grid layout.
+labels: [orders, list, grid, display]
+---
+
+## Usage
+
+The `OrderList` component accepts an array of order objects and a `columns` prop to control the number of columns in the grid.
+
+### Basic Order List
+
+This example demonstrates how to render a list of orders with a specified number of columns.
+
+```jsx
+<OrderList
+  orders={[
+    { id: '1', date: '2024-01-01', total: 100 },
+    { id: '2', date: '2024-01-02', total: 200 },
+    { id: '3', date: '2024-01-03', total: 300 },
+  ]}
+  columns={3}
+/>
+```
+
+### Two-Column Order List
+
+This example shows how to display the order list in a two-column layout.
+
+```jsx
+<OrderList
+  orders={[
+    { id: '1', date: '2024-01-01', total: 100 },
+    { id: '2', date: '2024-01-02', total: 200 },
+    { id: '3', date: '2024-01-03', total: 300 },
+    { id: '4', date: '2024-01-04', total: 400 },
+  ]}
+  columns={2}
+/>
+```
+
+### Empty Order List
+
+This example showcases the component's behavior when no orders are provided, displaying a user-friendly empty state message.
+
+```jsx
+<OrderList orders={[]} columns={3} />

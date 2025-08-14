@@ -1,0 +1,101 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-small);
+  font-weight: var(--typography-font-weight-medium);
+  font-size: var(--typography-sizes-body-default);
+  border-radius: var(--borders-radius-medium);
+  cursor: var(--interactions-cursor-pointer);
+  padding: 12px 24px;
+  text-align: center;
+  line-height: var(--typography-line-height-base);
+  border: none;
+  transition: 
+    transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    box-shadow var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  overflow: hidden;
+  
+  &:disabled {
+    opacity: var(--effects-opacity-disabled);
+    cursor: var(--interactions-cursor-disabled);
+    pointer-events: none;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--borders-focus-color);
+    box-shadow: 0 0 0 var(--borders-focus-width) var(--borders-focus-color);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--effects-shadows-small);
+  }
+}
+
+.primary {
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+
+  &:hover:not(:disabled) {
+    background-color: var(--colors-primary-hover);
+  }
+
+  &:active {
+    background-color: var(--colors-primary-active);
+  }
+}
+
+.secondary {
+  background-color: var(--colors-secondary-default);
+  color: var(--colors-text-inverse) !important;
+
+  &:hover:not(:disabled) {
+    background-color: var(--colors-secondary-hover);
+  }
+
+  &:active {
+    background-color: var(--colors-secondary-active);
+  }
+}
+
+.tertiary {
+  background-color: transparent;
+  color: var(--colors-primary-default);
+  border: var(--borders-default-width) var(--borders-default-style) var(--colors-primary-default);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(var(--colors-primary-default), 0.1);
+    color: var(--colors-primary-hover);
+    border-color: var(--colors-primary-hover);
+  }
+
+  &:active {
+    background-color: rgba(var(--colors-primary-default), 0.2);
+    color: var(--colors-primary-active);
+    border-color: var(--colors-primary-active);
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

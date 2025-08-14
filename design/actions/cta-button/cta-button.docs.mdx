@@ -1,0 +1,39 @@
+---
+description: A visually compelling and highly interactive Call-to-Action (CTA) button component for a modern web application.
+labels: [button, cta, action, link]
+---
+
+## Primary Button
+
+The primary button is the default appearance, using the theme's primary color to grab attention.
+
+```jsx
+<CtaButton onClick={() => alert('Primary button clicked!')}>
+  Shop New Arrivals
+</CtaButton>
+```
+
+## Secondary Button
+
+A secondary button provides an alternative style, useful for less prominent actions.
+
+```jsx
+<CtaButton 
+  appearance="secondary"
+  onClick={() => alert('Secondary button clicked!')}
+>
+  Explore Collection
+</CtaButton>
+```
+
+## Tertiary Button
+
+The tertiary button is a subtle option, often used for actions that don't require as much emphasis.
+
+```jsx
+<CtaButton 
+  appearance="tertiary"
+  onClick={() => alert('Tertiary button clicked!')}
+>
+  View Details
+</CtaButton>

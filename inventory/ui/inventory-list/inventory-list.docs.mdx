@@ -1,0 +1,90 @@
+---
+description: Displays a list of inventory items with actions to update quantities.
+labels: [table, data, inventory]
+---
+
+## Basic Usage
+
+The `InventoryList` component renders a table of inventory items, showing each item's name, stock level, location, and reorder level.
+
+```jsx
+<InventoryList
+  items={[
+    {
+      id: '1',
+      name: 'Running Shoes',
+      stockLevel: 50,
+      location: 'Warehouse A',
+      reorderLevel: 20,
+      needsReorder: false
+    },
+    {
+      id: '2',
+      name: 'Basketball Shoes',
+      stockLevel: 15,
+      location: 'Warehouse B',
+      reorderLevel: 25,
+      needsReorder: true
+    }
+  ]}
+/>
+```
+
+## Editable Inventory List
+
+This example shows how to use the `onUpdateQuantity` prop to allow users to edit the stock level of each item.
+
+```jsx
+<InventoryList
+  items={[
+    {
+      id: '1',
+      name: 'Running Shoes',
+      stockLevel: 50,
+      location: 'Warehouse A',
+      reorderLevel: 20,
+      needsReorder: false
+    },
+    {
+      id: '2',
+      name: 'Basketball Shoes',
+      stockLevel: 15,
+      location: 'Warehouse B',
+      reorderLevel: 25,
+      needsReorder: true
+    }
+  ]}
+  onUpdateQuantity={(itemId, newQuantity) => {
+    alert(`Update item ${itemId} to quantity ${newQuantity}`);
+  }}
+/>
+```
+
+## Reordering Items
+
+The `onReorder` prop can be used to trigger a reorder action for items that are below their reorder level.
+
+```jsx
+<InventoryList
+  items={[
+    {
+      id: '1',
+      name: 'Running Shoes',
+      stockLevel: 50,
+      location: 'Warehouse A',
+      reorderLevel: 20,
+      needsReorder: false
+    },
+    {
+      id: '2',
+      name: 'Basketball Shoes',
+      stockLevel: 15,
+      location: 'Warehouse B',
+      reorderLevel: 25,
+      needsReorder: true
+    }
+  ]}
+  onReorder={(itemId) => {
+    alert(`Reorder item ${itemId}`);
+  }}
+/>

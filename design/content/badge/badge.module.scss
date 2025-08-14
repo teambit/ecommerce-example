@@ -1,0 +1,187 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--borders-radius-pill);
+  font-family: var(--typography-font-family);
+  font-weight: var(--typography-font-weight-medium);
+  transition: all var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  white-space: nowrap;
+  max-width: fit-content;
+  
+  &:hover {
+    transform: scale(var(--interactions-hover-effect-scale));
+  }
+}
+
+// Size variants
+.small {
+  padding: calc(var(--spacing-xs) / 2) var(--spacing-xs);
+  font-size: var(--typography-sizes-caption-default);
+  line-height: 1;
+  gap: calc(var(--spacing-xs) / 2);
+}
+
+.medium {
+  padding: var(--spacing-xs) var(--spacing-small);
+  font-size: var(--typography-sizes-body-small);
+  line-height: 1.2;
+  gap: var(--spacing-xs);
+}
+
+.large {
+  padding: var(--spacing-small) var(--spacing-default);
+  font-size: var(--typography-sizes-body-default);
+  line-height: 1.2;
+  gap: var(--spacing-small);
+}
+
+// Style variants
+.filled {
+  color: var(--colors-text-inverse) !important;
+  border: none;
+}
+
+.outlined {
+  background-color: transparent;
+  border-width: var(--borders-default-width);
+  border-style: var(--borders-default-style);
+}
+
+.subtle {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: none;
+}
+
+// Color variants
+.colorPrimary {
+  &.filled {
+    background-color: var(--colors-primary-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-primary-default);
+    border-color: var(--colors-primary-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-primary-default);
+  }
+}
+
+.colorSecondary {
+  &.filled {
+    background-color: var(--colors-secondary-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-secondary-default);
+    border-color: var(--colors-secondary-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-secondary-default);
+  }
+}
+
+.colorAccent {
+  &.filled {
+    background-color: var(--colors-accent-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-accent-default);
+    border-color: var(--colors-accent-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-accent-default);
+  }
+}
+
+.colorSuccess {
+  &.filled {
+    background-color: var(--colors-status-positive-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-status-positive-default);
+    border-color: var(--colors-status-positive-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-status-positive-default);
+    background-color: var(--colors-status-positive-subtle);
+  }
+}
+
+.colorWarning {
+  &.filled {
+    background-color: var(--colors-status-warning-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-status-warning-default);
+    border-color: var(--colors-status-warning-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-status-warning-default);
+    background-color: var(--colors-status-warning-subtle);
+  }
+}
+
+.colorError {
+  &.filled {
+    background-color: var(--colors-status-negative-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-status-negative-default);
+    border-color: var(--colors-status-negative-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-status-negative-default);
+    background-color: var(--colors-status-negative-subtle);
+  }
+}
+
+.colorInfo {
+  &.filled {
+    background-color: var(--colors-status-info-default);
+  }
+  
+  &.outlined {
+    color: var(--colors-status-info-default);
+    border-color: var(--colors-status-info-default);
+  }
+  
+  &.subtle {
+    color: var(--colors-status-info-default);
+    background-color: var(--colors-status-info-subtle);
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Specialty badges for the sports shoes platform
+.badge[data-type="sale"] {
+  background-color: var(--colors-discount-badge);
+  color: var(--colors-discount-text) !important;
+}
+
+.badge[data-type="new"] {
+  box-shadow: var(--effects-shadows-product-hover);
+}
+
+.badge[data-type="running"],
+.badge[data-type="basketball"],
+.badge[data-type="training"],
+.badge[data-type="lifestyle"] {
+  font-weight: var(--typography-font-weight-bold);
+}

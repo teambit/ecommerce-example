@@ -1,0 +1,78 @@
+---
+labels: ['order', 'entity']
+description: 'Represents an item in an order, including product ID, quantity, and price.'
+---
+
+The `OrderItem` component represents a single item within an order. It includes details such as the product ID, the quantity ordered, and the price of the item at the time of purchase.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { OrderItem } from '@acme/corporate.entities.order-item';
+
+const orderItem = OrderItem.from({
+  productId: '123',
+  quantity: 2,
+  price: 25.00,
+});
+```
+
+## Usage examples
+
+### Creating an OrderItem from a plain object
+
+You can create an `OrderItem` from a plain JavaScript object using the `OrderItem.from()` method. This is useful when deserializing data from an API or database.
+
+```ts
+import { OrderItem } from '@acme/corporate.entities.order-item';
+
+const plainOrderItem = {
+  productId: '456',
+  quantity: 3,
+  price: 10.00,
+};
+
+const orderItem = OrderItem.from(plainOrderItem);
+console.log(orderItem.productId); // Output: 456
+console.log(orderItem.quantity);  // Output: 3
+console.log(orderItem.price);     // Output: 10.00
+```
+
+### Calculating the total price
+
+The `OrderItem` class has a `total` getter that calculates the total price for the item (quantity * price).
+
+```ts
+import { OrderItem } from '@acme/corporate.entities.order-item';
+
+const orderItem = OrderItem.from({
+  productId: '789',
+  quantity: 5,
+  price: 7.50,
+});
+
+console.log(orderItem.total); // Output: 37.5
+```
+
+### Creating an OrderItem from a Product
+
+```ts
+import { OrderItem } from '@acme/corporate.entities.order-item';
+
+const product = {
+    id: 'prod123',
+    name: 'Awesome Shoes',
+    description: 'Great for running',
+    price: 79.99,
+    imageUrl: 'url/to/image.jpg',
+    category: 'Shoes'
+};
+const quantity = 2;
+
+// @ts-ignore
+const orderItem = OrderItem.fromProduct(product, quantity);
+console.log(orderItem.productId); // Output: prod123
+console.log(orderItem.quantity);  // Output: 2
+console.log(orderItem.price);     // Output: 79.99

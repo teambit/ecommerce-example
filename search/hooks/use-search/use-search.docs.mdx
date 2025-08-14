@@ -1,0 +1,98 @@
+---
+description: A React Hook for fetching search results using a search query.
+labels: [hook, react, search]
+---
+
+A React Hook for fetching search results using a search query. It provides functionality to search and retrieve data based on specified options.
+
+## Usage
+
+### Basic Search
+
+This example demonstrates how to use the `useSearch` hook to perform a basic search.
+
+```tsx
+const SearchComponent = () => {
+  const { results, loading, error } = useSearch({ query: 'shoes' });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
+  return (
+    <div>
+      {results.map((result) => (
+        <div key={result.id}>
+          <h3>{result.title}</h3>
+          <p>{result.description}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+```
+
+In this example, the `useSearch` hook is called with a simple query for "shoes". The component then displays the search results, handling loading and error states appropriately.
+
+### Paged Search
+
+This example shows how to implement pagination using the `useSearch` hook's `limit` and `offset` options.
+
+```tsx
+const PagedSearchComponent = () => {
+  const [page, setPage] = React.useState(0);
+  const pageSize = 10;
+  const { results, loading, error } = useSearch({ query: 'shoes', limit: pageSize, offset: page * pageSize });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
+  return (
+    <div>
+      {results.map((result) => (
+        <div key={result.id}>
+          <h3>{result.title}</h3>
+          <p>{result.description}</p>
+        </div>
+      ))}
+      <button onClick={() => setPage(page - 1)} disabled={page === 0}>Previous</button>
+      <span>Page {page + 1}</span>
+      <button onClick={() => setPage(page + 1)}>Next</button>
+    </div>
+  );
+};
+```
+
+Here, the `limit` is set to `pageSize`, and the `offset` is calculated based on the current page number. The component includes "Previous" and "Next" buttons to navigate through the search results.
+
+### Mock Data Search
+
+This example shows how to use mock data for local development and testing.
+
+```tsx
+import { SearchResult } from '@shop-online/search.entities.search-result';
+
+const mockSearchResults = [
+  SearchResult.from({ id: '1', title: 'Mock Shoe 1', description: 'This is a mock shoe.' }),
+  SearchResult.from({ id: '2', title: 'Mock Shoe 2', description: 'Another mock shoe.' }),
+];
+
+const MockSearchComponent = () => {
+  const { results, loading, error } = useSearch({ query: 'shoes', mockData: mockSearchResults });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
+  return (
+    <div>
+      {results.map((result) => (
+        <div key={result.id}>
+          <h3>{result.title}</h3>
+          <p>{result.description}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+```
+
+In this case, `mockData` is passed to the `useSearch` hook, which will return the mock data instead of making an actual API request.

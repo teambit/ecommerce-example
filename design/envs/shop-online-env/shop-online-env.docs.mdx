@@ -1,0 +1,97 @@
+---
+description: 'A React development environment for Shop Online e-commerce platform.'
+labels: ['env', 'react', 'shop-online', 'e-commerce', 'dev', 'vite', 'jest', 'webpack']
+---
+
+A reusable development environment for Shop Online e-commerce platform.
+Use the Shop Online environment to create new React components and apps for the e-commerce platform.
+
+Features:
+- ▶️ TypeScript for type safety
+- 🧪 Vitest for testing
+- 🎨 Integrated Shop Online Theme support
+- 🧑‍💻 Generator templates include React UI component, React hook and apps (including Vite + SSR)
+- 🚀 React Workspace starter optimized for Shop Online
+- 🦋 ESLint configured for e-commerce best practices
+- ⚒️ A React optimized build pipeline for e-commerce components
+- 👓 React Preview with Shop Online Theme integration
+
+## Use in existing workspaces
+
+Add the development env to your generator configuration on `workspace.jsonc`.
+
+```json
+{
+  "teambit.generator/generator": {
+    "envs": [
+      "@shop-online/design.shop-online-env"
+    ]
+  }
+}
+```
+
+You can see the generator templates in your workspace using `bit templates`.
+
+## Use on an existing component
+
+Use this dev environment on your existing components, by running the following command:
+
+```
+bit env set my-component @shop-online/design.shop-online-env
+```
+
+## Create a Shop Online workspace
+
+You can create a new Shop Online workspace made from this env using the following command:
+
+```
+bit new react my-workspace --aspect @shop-online/design.shop-online-env
+```
+
+## Compose your own env
+
+You can base on this env, and customize it to your needs. To create your env run this command:
+```
+bit create react-env my-new-env
+```
+
+Make sure your new environment class extends this env class and overrides the needed class methods.
+
+## Examples
+
+### Basic Component
+
+This example demonstrates how to create a basic React component within the Shop Online environment.
+
+```jsx
+function MyComponent() {
+  return <h1>Hello, Shop Online!</h1>;
+}
+```
+
+### Themed Component
+
+This example shows how to leverage the Shop Online Theme within a component.
+
+```jsx
+import { useTheme } from '@shop-online/design.shop-online-theme';
+
+function ThemedComponent() {
+  const theme = useTheme();
+  return <h1 style={{ color: theme.primaryColor }}>Hello, Themed World!</h1>;
+}
+```
+
+### Testing a Component
+
+This example illustrates a simple test case for a component using Vitest.
+
+```jsx
+import { render, screen } from '@testing-library/react';
+import MyComponent from './my-component.js';
+
+test('renders hello world', () => {
+  render(<MyComponent />);
+  const linkElement = screen.getByText(/hello world/i);
+  expect(linkElement).toBeInTheDocument();
+});

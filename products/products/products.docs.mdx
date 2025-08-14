@@ -1,0 +1,53 @@
+---
+description: Manages products, categories, and integrates with search and shopping cart aspects.
+labels: [aspect, products, categories, search, shopping-cart]
+---
+
+The Products aspect manages products and categories, providing functionalities to list, create, update, and delete them. It integrates with search and shopping cart aspects to enhance the e-commerce platform.
+
+## Product Catalog Example
+
+Showcasing a list of products in a catalog format. This example demonstrates how to display product information, including name, description, and price.
+
+```jsx
+// In ProductCatalogPage component:
+// This example assumes you have fetched the products and are mapping over them
+
+products.map((product) => (
+  <div key={product.id}>
+    <h3>{product.name}</h3>
+    <p>{product.description}</p>
+    <p>Price: ${product.price}</p>
+  </div>
+))
+```
+
+## Displaying Product Details
+
+Illustrates how to display detailed information for a specific product, including additional images, variants, and customer reviews.
+
+```jsx
+// In ProductDetailsPage component:
+// Assuming you have fetched the product details based on productId
+
+<div>
+  <h1>{product.name}</h1>
+  <p>{product.description}</p>
+  <p>Price: ${product.price}</p>
+  {/* Additional details like images, variants, reviews can be added here */}
+</div>
+```
+
+## Integrating with Search
+
+Demonstrates how the Products aspect integrates with the Search aspect to provide product search results.
+
+```jsx
+// In ProductSearchResult component:
+// This component receives a product as a search result
+
+<div>
+  <h4>{product.name}</h4>
+  <p>{product.description}</p>
+  <a href={`/products/${product.id}`}>View Product</a>
+</div>

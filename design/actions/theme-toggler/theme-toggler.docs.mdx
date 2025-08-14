@@ -1,0 +1,33 @@
+---
+description: A theme toggler component for switching between light and dark themes.
+labels: [theme, toggler, dark, light]
+---
+
+## Basic Usage
+
+The `ThemeToggler` component allows users to switch between light and dark themes. It uses the `useThemeController` hook from `@shop-online/design.shop-online-theme` to manage the theme state.
+
+```jsx
+<ShopOnlineTheme>
+  <ThemeToggler />
+</ShopOnlineTheme>
+```
+
+## With Labels
+
+You can display labels next to the toggle to indicate the current theme. Use the `showLabel`, `lightLabel`, and `darkLabel` props to customize the labels.
+
+```jsx
+<ShopOnlineTheme>
+  <ThemeToggler showLabel lightLabel="Day Mode" darkLabel="Night Mode" />
+</ShopOnlineTheme>
+```
+
+## Custom Size
+
+The size of the toggle button can be adjusted using the `size` prop, which specifies the width and height in pixels.
+
+```jsx
+<ShopOnlineTheme>
+  <ThemeToggler size={32} />
+</ShopOnlineTheme>

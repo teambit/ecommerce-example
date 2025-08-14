@@ -1,0 +1,137 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--borders-radius-medium);
+  font-family: var(--typography-font-family);
+  font-size: var(--typography-sizes-body-default);
+  font-weight: var(--typography-font-weight-medium);
+  transition: 
+    background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    box-shadow var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  cursor: var(--interactions-cursor-pointer);
+  text-decoration: none;
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  min-width: 120px;
+  text-transform: uppercase;
+  letter-spacing: var(--typography-letter-spacing-wide);
+
+  &:focus {
+    box-shadow: 0 0 0 2px var(--borders-focus-color);
+  }
+
+  &:active {
+    transform: translateY(2px);
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.2), transparent);
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  }
+
+  &:hover:after {
+    opacity: 1;
+  }
+}
+
+.primary {
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+  box-shadow: var(--effects-shadows-small);
+
+  &:hover:not(.disabled) {
+    background-color: var(--colors-primary-hover);
+    box-shadow: var(--effects-shadows-medium);
+    transform: translateY(-2px);
+  }
+
+  &:active:not(.disabled) {
+    background-color: var(--colors-primary-active);
+  }
+}
+
+.secondary {
+  background-color: var(--colors-secondary-default);
+  color: var(--colors-text-inverse) !important;
+  box-shadow: var(--effects-shadows-small);
+
+  &:hover:not(.disabled) {
+    background-color: var(--colors-secondary-hover);
+    box-shadow: var(--effects-shadows-medium);
+    transform: translateY(-2px);
+  }
+
+  &:active:not(.disabled) {
+    background-color: var(--colors-secondary-active);
+  }
+}
+
+.tertiary {
+  background-color: transparent;
+  color: var(--colors-primary-default);
+  border: 2px solid var(--colors-primary-default);
+  padding: 10px 22px;
+
+  &:hover:not(.disabled) {
+    background-color: rgba(var(--colors-primary-default), 0.05);
+    color: var(--colors-primary-hover);
+    border-color: var(--colors-primary-hover);
+  }
+
+  &:active:not(.disabled) {
+    color: var(--colors-primary-active);
+    border-color: var(--colors-primary-active);
+  }
+}
+
+.disabled {
+  opacity: var(--effects-opacity-disabled);
+  cursor: var(--interactions-cursor-disabled);
+  pointer-events: none;
+}
+
+// Sports-themed enhancements
+.button {
+  &:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+      to right,
+      var(--colors-category-running),
+      var(--colors-category-basketball),
+      var(--colors-category-training),
+      var(--colors-category-lifestyle)
+    );
+    transform: scaleX(0);
+    transition: transform var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-out);
+  }
+
+  &:hover:not(.disabled):before {
+    transform: scaleX(1);
+  }
+}
+
+// Responsive styles
+@media (max-width: 480px) {
+  .button {
+    padding: 10px 18px;
+    min-width: 100px;
+    font-size: calc(var(--typography-sizes-body-default) * 0.9);
+  }
+}

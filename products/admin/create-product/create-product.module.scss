@@ -1,0 +1,114 @@
+.createProduct {
+  width: 100%;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-large);
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-medium);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.title {
+  font-size: var(--typography-sizes-heading-h2);
+  color: var(--colors-text-primary);
+  margin-bottom: var(--spacing-large);
+  font-weight: var(--typography-font-weight-semi-bold);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-medium);
+}
+
+.formGroup {
+  margin-bottom: var(--spacing-medium);
+  position: relative;
+}
+
+.loadingText {
+  margin-top: var(--spacing-xs);
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+  font-style: italic;
+}
+
+.errorText, .errorMessage {
+  margin-top: var(--spacing-xs);
+  color: var(--colors-status-negative-default);
+  font-size: var(--typography-sizes-body-small);
+}
+
+.authError {
+  padding: var(--spacing-medium);
+  background-color: var(--colors-status-warning-subtle);
+  color: var(--colors-text-primary);
+  border-radius: var(--borders-radius-medium);
+  margin-bottom: var(--spacing-large);
+  border-left: 4px solid var(--colors-status-warning-default);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-medium);
+  margin-top: var(--spacing-large);
+}
+
+.cancelButton, .submitButton {
+  padding: var(--spacing-small) var(--spacing-medium);
+  border-radius: var(--borders-radius-medium);
+  font-weight: var(--typography-font-weight-medium);
+  cursor: var(--interactions-cursor-pointer);
+  border: none;
+  transition: 
+    background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+}
+
+.cancelButton {
+  background-color: var(--colors-surface-secondary);
+  color: var(--colors-text-primary);
+  
+  &:hover {
+    background-color: var(--colors-surface-background);
+  }
+}
+
+.submitButton {
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+  
+  &:hover {
+    background-color: var(--colors-primary-hover);
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    background-color: var(--colors-primary-active);
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: var(--effects-opacity-disabled);
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-medium);
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
+  
+  .cancelButton, .submitButton {
+    width: 100%;
+  }
+}

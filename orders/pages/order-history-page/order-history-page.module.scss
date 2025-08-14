@@ -1,0 +1,97 @@
+.container {
+  padding: var(--spacing-medium);
+}
+
+.header {
+  margin-bottom: var(--spacing-medium);
+}
+
+.title {
+  font-size: var(--typography-sizes-heading-h2);
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--colors-text-primary);
+  margin: 0;
+}
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-default);
+  margin-bottom: var(--spacing-medium);
+  flex-wrap: wrap;
+}
+
+.filterLabel {
+  font-size: var(--typography-sizes-body-default);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--colors-text-secondary);
+}
+
+.select {
+  padding: var(--spacing-xs) var(--spacing-default);
+  border: 1px solid var(--borders-default-color);
+  border-radius: var(--borders-radius-small);
+  background-color: var(--colors-surface-primary);
+  color: var(--colors-text-primary);
+  font-size: var(--typography-sizes-body-default);
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.noOrders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-large);
+  margin-top: var(--spacing-large);
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-medium);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.noOrdersText {
+  font-size: var(--typography-sizes-body-large);
+  color: var(--colors-text-secondary);
+  margin-bottom: var(--spacing-default);
+  text-align: center;
+}
+
+.paginationContainer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: var(--spacing-medium);
+  gap: var(--spacing-default);
+}
+
+.paginationButton {
+  background-color: var(--colors-surface-primary);
+  border: 1px solid var(--borders-default-color);
+  border-radius: var(--borders-radius-small);
+  padding: var(--spacing-xs) var(--spacing-default);
+  cursor: pointer;
+  color: var(--colors-text-primary);
+  font-size: var(--typography-sizes-body-default);
+}
+
+.paginationButton:disabled {
+  opacity: var(--effects-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.paginationButton:hover:not(:disabled) {
+  background-color: var(--colors-surface-secondary);
+}
+
+.paginationInfo {
+  font-size: var(--typography-sizes-body-default);
+  color: var(--colors-text-secondary);
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-large);
+}

@@ -1,0 +1,63 @@
+---
+description: A section to display key features with images, titles, and descriptions.
+labels: [feature, section, shoes, sports]
+---
+
+## Basic Usage
+
+This example shows the default features section with a title, subtitle, caption, and a call-to-action button.
+
+```jsx
+<FeaturesSection
+  title="Why Choose Our Sport Shoes"
+  subtitle="Discover the advanced technology and premium materials that make our shoes the perfect choice for athletes."
+  caption="INNOVATIVE FEATURES"
+  ctaText="Shop All Shoes"
+  ctaUrl="/products"
+/>
+```
+
+## Custom Features
+
+This example demonstrates how to customize the features displayed in the section by passing an array of `FeatureType` objects.
+
+```jsx
+const customFeatures = [
+  {
+    title: 'Advanced Cushioning',
+    description: 'Experience ultimate comfort with our responsive cushioning technology that adapts to your stride.',
+    image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60',
+    alt: 'Shoe cushioning technology'
+  },
+  {
+    title: 'Breathable Materials',
+    description: 'Stay cool and dry with our innovative breathable mesh designed for maximum airflow.',
+    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60',
+    alt: 'Breathable shoe material'
+  }
+];
+
+<FeaturesSection
+  title="Explore Our Shoe Features"
+  subtitle="Learn about the technologies that enhance your performance."
+  caption="PREMIUM TECHNOLOGY"
+  features={customFeatures}
+  ctaText="Learn More"
+  ctaUrl="/features"
+/>
+```
+
+## Themed Features Section
+
+This example showcases how to use the `background` and `align` properties to style the features section with different themes and alignments.
+
+```jsx
+<FeaturesSection
+  title="Dominate The Court"
+  subtitle="Professional-grade basketball shoes with features designed for elite performance."
+  caption="BASKETBALL INNOVATION"
+  background="secondary"
+  align="left"
+  ctaText="View Basketball Shoes"
+  ctaUrl="/category/basketball"
+/>

@@ -1,0 +1,77 @@
+---
+labels: [search, entity]
+description: A SearchResult entity.
+---
+
+A component for a SearchResult entity, supports serialization and de-serialization of SearchResult objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { SearchResult } from '@acme/search.search-result';
+
+const searchResult = SearchResult.from({
+  id: '123',
+  title: 'Awesome Shoes',
+  description: 'The best shoes ever',
+  relevancyScore: 90,
+  type: 'product'
+});
+```
+
+## Mock data
+
+You can use search result mock data for development and testing purposes using the `mockSearchResult` API.
+
+```ts
+import { mockSearchResult } from '@acme/search.search-result';
+
+const searchResult = mockSearchResult();
+console.log(searchResult);
+```
+
+## Product Search Result Example
+
+Demonstrates a search result for a product with details such as name, price, and image URL.
+
+```ts
+import { mockSearchResult } from '@acme/search.search-result';
+
+const productResult = mockSearchResult({
+  title: 'Running Shoes Pro',
+  description: 'Excellent running shoes for all terrains.',
+  relevancyScore: 92,
+  type: 'product',
+  product: {
+    id: 'product123',
+    name: 'Running Shoes Pro',
+    price: 119.99,
+    imageUrl: 'url-to-running-shoes-image.jpg'
+  }
+});
+
+console.log(productResult);
+```
+
+## Category Search Result Example
+
+Illustrates a search result for a category, providing a category name and ID.
+
+```ts
+import { mockSearchResult } from '@acme/search.search-result';
+
+const categoryResult = mockSearchResult({
+  title: 'Outdoor Gear',
+  description: 'Explore our wide range of outdoor gear.',
+  relevancyScore: 85,
+  type: 'category',
+  category: {
+    id: 'category456',
+    name: 'Outdoor Gear'
+  }
+});
+
+console.log(categoryResult);

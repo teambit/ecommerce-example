@@ -1,0 +1,54 @@
+---
+description: A dashboard panel that displays recommended products based on user's browsing or purchase history, with category filtering.
+labels: [panel, products, recommendations]
+---
+
+## Basic Usage
+
+The `RecommendedProductsPanel` component displays a list of products. It can be used without any props, and it will fetch a default set of recommended products.
+
+```jsx
+<RecommendedProductsPanel />
+```
+
+## Custom Title and Categories
+
+You can customize the title of the panel and provide a list of categories for filtering products.
+
+```jsx
+const mockCategories = [
+  { id: 'running', name: 'Running', description: 'Running shoes', price: 0, imageUrl: '', categoryId: '' },
+  { id: 'basketball', name: 'Basketball', description: 'Basketball shoes', price: 0, imageUrl: '', categoryId: '' },
+  { id: 'training', name: 'Training', description: 'Training shoes', price: 0, imageUrl: '', categoryId: '' },
+  { id: 'lifestyle', name: 'Lifestyle', description: 'Lifestyle shoes', price: 0, imageUrl: '', categoryId: '' }
+];
+
+<RecommendedProductsPanel 
+  title="Recommended Running Shoes" 
+  categories={mockCategories}
+  limit={3}
+  columns={3}
+/>
+```
+
+## Handling Product Interactions
+
+The component supports handling product clicks and add-to-cart actions, allowing you to integrate it seamlessly with your application's logic.
+
+```jsx
+const handleProductClick = (product) => {
+  console.log('Product clicked:', product.name);
+};
+
+const handleAddToCart = (product) => {
+  console.log('Added to cart:', product.name);
+};
+
+<RecommendedProductsPanel 
+  title="Recently Viewed"
+  limit={6}
+  columns={3}
+  onProductClick={handleProductClick}
+  onAddToCart={handleAddToCart}
+  basePath="/catalog"
+/>

@@ -1,0 +1,36 @@
+.searchResult {
+  position: relative;
+  width: 100%;
+  transition: transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  border-radius: var(--borders-radius-medium);
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--effects-shadows-product-hover);
+  }
+}
+
+.searchLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.productCard {
+  width: 100%;
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-medium);
+}
+
+@media (max-width: 480px) {
+  .searchResult {
+    margin-bottom: var(--spacing-default);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .searchResult {
+    margin-bottom: var(--spacing-medium);
+  }
+}

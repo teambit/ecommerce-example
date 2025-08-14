@@ -1,0 +1,77 @@
+---
+description: A semantic heading component with visual styling options for structured content.
+labels: [typography, heading, text]
+---
+
+## Heading Component
+
+A semantic and visually consistent heading component that enhances content structure and readability,
+with options to set both the semantic level (HTML tag) and visual appearance independently.
+
+### Component usage
+
+```js
+import { Heading } from '@shop-online/ui.heading';
+
+// Basic usage with semantic level
+<Heading level={1}>Your heading text</Heading>
+
+// Using different semantic and visual levels
+<Heading level={2} visualLevel={1}>Visually like H1, semantically H2</Heading>
+```
+
+### Properties
+
+| Name        | Type                  | Default | Description                                                    |
+|-------------|------------------------|---------|----------------------------------------------------------------|
+| level       | 1 \| 2 \| 3 \| 4 \| 5 \| 6 | 1       | The semantic heading level (h1-h6)                            |
+| visualLevel | 1 \| 2 \| 3 \| 4 \| 5 \| 6 | level   | The visual styling level, can differ from semantic level       |
+| children    | ReactNode             | -       | Content to be displayed inside the heading                     |
+| className   | string                | -       | Additional class name for custom styling                       |
+| style       | CSSProperties         | -       | Additional inline styles                                       |
+
+### Examples
+
+#### Basic Headings
+
+Basic usage with different heading levels to establish a clear content hierarchy.
+
+```js
+<>
+  <Heading level={1}>This is a Heading level 1</Heading>
+  <Heading level={2}>This is a Heading level 2</Heading>
+  <Heading level={3}>This is a Heading level 3</Heading>
+  <Heading level={4}>This is a Heading level 4</Heading>
+</>
+```
+
+#### Visual vs Semantic Levels
+
+Using different visual and semantic levels to maintain proper document structure and visual appeal.
+
+```js
+<>
+  <Heading level={2} visualLevel={1}>
+    This is semantically an H2 but looks like an H1
+  </Heading>
+  <Heading level={1} visualLevel={3}>
+    This is semantically an H1 but looks like an H3
+  </Heading>
+</>
+```
+
+#### Custom Styling
+
+Applying custom styles to match the brand or specific design requirements.
+
+```js
+<Heading 
+  level={2} 
+  style={{ 
+    color: 'var(--colors-primary-default)',
+    borderBottom: '2px solid var(--colors-primary-default)',
+    paddingBottom: '8px'
+  }}
+>
+  Customized heading for sports shoes
+</Heading>

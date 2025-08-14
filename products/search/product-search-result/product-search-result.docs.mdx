@@ -1,0 +1,80 @@
+---
+description: Displays a product search result with image, title, and price, linking to the full product page.
+labels: [ecommerce, product, search, result]
+---
+
+## Component Usage
+
+The `ProductSearchResult` component is designed to display a product's information in a concise and visually appealing manner, typically within a search results listing. It includes a product image, title, and price, and links to the full product page for more details.
+
+### Basic Example
+
+This example demonstrates how to render a `ProductSearchResult` with minimal configuration. It showcases a product with a specified name, price, and image.
+
+```jsx
+<MockProvider>
+  <div style={{ width: '320px' }}>
+    <ProductSearchResult
+      product={{
+        id: '1',
+        categoryId: 'running',
+        name: 'Air Max Supreme',
+        price: 129.99,
+        imageUrl: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1050&q=80',
+        description: 'Lightweight running shoes with responsive cushioning and breathable mesh upper.',
+        createdAt: '2024-03-15T12:00:00.000Z',
+        updatedAt: '2024-03-15T12:00:00.000Z'
+      }}
+    />
+  </div>
+</MockProvider>
+```
+
+### Multiple Product Search Results
+
+Showcasing multiple `ProductSearchResult` components in a grid layout, demonstrating how to display a list of products.
+
+```jsx
+<MockProvider>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', maxWidth: '1000px' }}>
+    {[1, 2, 3].map((id) => (
+      <ProductSearchResult
+        key={id}
+        product={{
+          id: String(id),
+          categoryId: 'basketball',
+          name: `Shoe ${id}`,
+          price: 159.99 + id * 10,
+          imageUrl: `https://source.unsplash.com/random/300x200?sig=${id}`,
+          description: `Description for Shoe ${id}`,
+          createdAt: '2024-03-15T12:00:00.000Z',
+          updatedAt: '2024-03-15T12:00:00.000Z'
+        }}
+      />
+    ))}
+  </div>
+</MockProvider>
+```
+
+### With Click Handler
+
+Illustrates how to add an `onClick` handler to the `ProductSearchResult` component to perform a custom action when the result is clicked.
+
+```jsx
+<MockProvider>
+  <div style={{ width: '320px' }}>
+    <ProductSearchResult
+      product={{
+        id: '3',
+        categoryId: 'training',
+        name: 'React Vision',
+        price: 149.99,
+        imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1050&q=80',
+        description: 'Premium basketball shoes with ankle support and responsive cushioning.',
+        createdAt: '2024-03-15T12:00:00.000Z',
+        updatedAt: '2024-03-15T12:00:00.000Z'
+      }}
+      onClick={() => alert('Clicked on React Vision')}
+    />
+  </div>
+</MockProvider>

@@ -1,0 +1,45 @@
+---
+description: Displays a product in the shopping cart with options to update quantity or remove it.
+labels: [ecommerce, cart, item]
+---
+
+## Component Usage
+
+The `CartItem` component is used to display individual items in a shopping cart, allowing users to view product details, update quantities, and remove items from the cart.
+
+## Basic Cart Item
+
+This example demonstrates a basic usage of the `CartItem` component, displaying a product with its image, name, price, and quantity, along with options to modify the quantity or remove the item.
+
+```jsx
+<CartItem
+  item={{ id: '1', productId: '1', quantity: 1, price: 5.99 }}
+  product={{
+    id: '1',
+    name: 'Yellow BIG Lighter',
+    thumbnail:
+      'https://images.unsplash.com/flagged/photo-1595580081234-5c6519ef4f52?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxwcm9kdWN0JTIwcGhvdG9ncmFwaHl8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3',
+    price: 5.99,
+  }}
+  onChange={(quantity) => console.log('Quantity changed to:', quantity)}
+  onDelete={() => console.log('Item deleted')}
+/>
+```
+
+## Cart Item with Quantity
+
+This example shows a `CartItem` with a specified quantity.
+
+```jsx
+<CartItem
+  item={{ id: '2', productId: '2', quantity: 3, price: 89.99 }}
+  product={{
+    id: '2',
+    name: 'Doc Sneakers - White',
+    thumbnail:
+      'https://images.unsplash.com/photo-1650776943645-827406367549?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw1fHxwcm9kdWN0JTIwcGhvdG9ncmFwaHl8ZW58MXwxfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3',
+    price: 89.99,
+  }}
+  onChange={(quantity) => console.log('Quantity changed to:', quantity)}
+  onDelete={() => console.log('Item deleted')}
+/>

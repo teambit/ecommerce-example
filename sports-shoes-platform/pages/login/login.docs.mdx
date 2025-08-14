@@ -1,0 +1,31 @@
+---
+description: A user-friendly login interface with input validation and error handling.
+labels: [login, authentication, form]
+---
+
+## Basic Usage
+
+The `Login` component provides a straightforward login form with username and password fields. It can be used as a standalone component within your application.
+
+```jsx
+<Login />
+```
+
+## Custom Styling
+
+You can customize the appearance of the `Login` component using CSS classes or inline styles. This allows you to integrate the component seamlessly into your application's design.
+
+```jsx
+<Login className="custom-login" style={{ backgroundColor: '#f5f5f5' }} />
+```
+
+## Handling Login Success
+
+The `onLoginSuccess` prop allows you to specify a callback function that will be executed when the user successfully logs in. This can be used to redirect the user to another page or perform other actions.
+
+```jsx
+const handleLoginSuccess = (user) => {
+  console.log('User logged in successfully:', user);
+};
+
+<Login onLoginSuccess={handleLoginSuccess} />

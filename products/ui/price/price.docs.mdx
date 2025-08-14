@@ -1,0 +1,36 @@
+---
+description: A component to display prices with currency formatting.
+labels: [ecommerce, price, ui]
+---
+
+## Basic Usage
+
+The `Price` component can be used to display prices with the correct currency format. It accepts a `price` prop and a `currency` prop.
+
+```jsx
+<Price price={99.99} currency="USD" />
+```
+
+## Displaying Prices in Different Currencies
+
+You can easily display prices in different currencies by changing the `currency` prop.
+
+```jsx
+<div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+  <Price price={99.99} currency="USD" />
+  <Price price={89.99} currency="EUR" />
+  <Price price={74.99} currency="GBP" />
+</div>
+```
+
+## Displaying Discounted Prices
+
+To indicate a discounted price, provide both `price`, `originalPrice` and set the `isDiscounted` prop to true. This will render the original price with a strikethrough and the discounted price in a prominent style.
+
+```jsx
+<Price 
+  price={79.99} 
+  originalPrice={129.99} 
+  isDiscounted={true} 
+  currency="USD" 
+/>

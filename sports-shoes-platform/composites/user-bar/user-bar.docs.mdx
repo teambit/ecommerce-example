@@ -1,0 +1,60 @@
+---
+description: A user bar component for displaying user information and authentication options.
+labels: [user, auth, profile, navigation]
+---
+
+## Component usage
+
+The `UserBar` component dynamically renders content based on the user's authentication status. When a user is logged in, it displays the user's avatar, name, and a dropdown menu with profile options and a logout button. When the user is logged out, it shows links for login and signup.
+
+## Examples
+
+### Logged-In User View
+
+When a user is authenticated, the `UserBar` displays the user's avatar and name, which triggers a dropdown menu on click. The dropdown includes user details, menu items, and a logout option.
+
+```jsx
+<UserBar
+  menuItems={[
+    {
+      name: 'profile',
+      label: 'My Profile',
+      href: '/profile',
+    },
+    {
+      name: 'orders',
+      label: 'My Orders',
+      href: '/orders',
+    },
+  ]}
+/>
+```
+
+### Logged-Out User View
+
+When no user is logged in, the `UserBar` offers options for users to either log in or create a new account using a "Get started" button.
+
+```jsx
+<UserBar />
+```
+
+### Custom Styled User Bar
+
+The `UserBar` component can be styled with custom CSS to fit the overall design of the application.
+
+```jsx
+<UserBar
+  menuItems={[
+    {
+      name: 'profile',
+      label: 'My Profile',
+      href: '/profile',
+    },
+    {
+      name: 'orders',
+      label: 'My Orders',
+      href: '/orders',
+    }
+  ]}
+  className="custom-user-bar"
+/>

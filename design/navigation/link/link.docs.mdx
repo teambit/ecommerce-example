@@ -1,0 +1,48 @@
+---
+description: A versatile link component that supports both internal and external navigation using React Router.
+labels: [navigation, link, react-router]
+---
+
+## Component Usage
+
+The `Link` component is designed to be a flexible solution for handling both internal and external links within your application. It leverages React Router for seamless navigation between internal pages, while also providing support for standard external links.
+
+### Internal Links
+
+For navigating within your application, simply provide the `href` prop with the desired route.
+
+```jsx
+<MemoryRouter>
+  <Link href="/products">View Products</Link>
+</MemoryRouter>
+```
+
+This will render a standard link that, when clicked, navigates the user to the `/products` route within your application.
+
+### External Links
+
+To create a link that directs users to an external website, use the `external` prop along with the `href` prop. You can also specify the `target` attribute to control how the link opens (e.g., in a new tab).
+
+```jsx
+<MemoryRouter>
+  <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">
+    Visit Example Website
+  </Link>
+</MemoryRouter>
+```
+
+The `rel="noopener noreferrer"` attribute is automatically added for security reasons when opening external links in a new tab.
+
+### Handling Click Events
+
+You can also attach an `onClick` handler to the `Link` component to perform custom actions when the link is clicked.
+
+```jsx
+<MemoryRouter>
+  <Link href="/cart" onClick={() => console.log('Link clicked!')}>
+    View Cart
+  </Link>
+</MemoryRouter>
+```
+
+This allows you to execute JavaScript code, such as updating application state or logging analytics events, when the link is activated.

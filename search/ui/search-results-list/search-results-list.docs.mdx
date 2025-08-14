@@ -1,0 +1,104 @@
+---
+description: Displays search results in a visually appealing grid layout.
+labels: [search, list, grid, results]
+---
+
+## Component Usage
+
+The `SearchResultsList` component is used to display an array of search results in a grid layout. It supports various customization options such as the number of columns, click handling, and custom styling.
+
+### Basic Example
+
+This example demonstrates the basic usage of the `SearchResultsList` component with mock data.
+
+```jsx
+const results = [
+  {
+    id: '1',
+    title: 'Sample Product 1',
+    description: 'This is a sample product description.',
+    type: 'Product',
+    product: {
+      name: 'Product 1',
+      price: 29.99,
+      imageUrl: 'https://via.placeholder.com/150',
+    },
+  },
+  {
+    id: '2',
+    title: 'Sample Category 1',
+    description: 'This is a sample category description.',
+    type: 'Category',
+    category: {
+      name: 'Category 1',
+    },
+  },
+];
+
+<div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
+  <SearchResultsList 
+    results={results} 
+    onResultClick={(result) => console.log('Result clicked:', result.id)}
+  />
+</div>
+```
+
+### Custom Columns
+
+This example shows how to customize the number of columns in the grid layout.
+
+```jsx
+const results = [
+  {
+    id: '1',
+    title: 'Sample Product 1',
+    description: 'This is a sample product description.',
+    type: 'Product',
+    product: {
+      name: 'Product 1',
+      price: 29.99,
+      imageUrl: 'https://via.placeholder.com/150',
+    },
+  },
+  {
+    id: '2',
+    title: 'Sample Category 1',
+    description: 'This is a sample category description.',
+    type: 'Category',
+    category: {
+      name: 'Category 1',
+    },
+  },
+  {
+    id: '3',
+    title: 'Sample Product 2',
+    description: 'This is another sample product description.',
+    type: 'Product',
+    product: {
+      name: 'Product 2',
+      price: 39.99,
+      imageUrl: 'https://via.placeholder.com/150',
+    },
+  },
+];
+
+<div style={{ maxWidth: '900px', margin: '0 auto', padding: '20px' }}>
+  <SearchResultsList 
+    results={results}
+    columns={2}
+    onResultClick={(result) => console.log('Result clicked:', result.id)}
+  />
+</div>
+```
+
+### Empty State
+
+This example demonstrates how the component displays an empty state when no results are found.
+
+```jsx
+<div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
+  <SearchResultsList 
+    results={[]}
+    showEmptyState={true}
+  />
+</div>

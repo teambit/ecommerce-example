@@ -1,0 +1,43 @@
+---
+description: An admin page component for editing an existing inventory item.
+labels: [admin, inventory, edit, form]
+---
+
+## Component Usage
+
+The `EditInventoryItem` component allows administrators to modify the details of an existing inventory item. It includes fields for product ID, quantity in stock, location, and reorder level, pre-filled with the item's current data.
+
+### Basic Usage
+
+This example demonstrates the basic rendering of the `EditInventoryItem` component within a React application, ensuring it's wrapped with necessary providers for routing and data mocking.
+
+```jsx
+<MockProvider mocks={mocks} initialRoute="/inventory/inv123/edit">
+  <Routes>
+    <Route path="/inventory/:id/edit" element={<EditInventoryItem />} />
+  </Routes>
+</MockProvider>
+```
+
+### Admin User Access
+
+This example showcases the component's behavior when accessed by an admin user. The form fields are populated with data, and the admin can modify and submit the changes.
+
+```jsx
+<MockProvider mocks={mocksWithAuth} initialRoute="/inventory/inv123/edit">
+  <Routes>
+    <Route path="/inventory/:id/edit" element={<EditInventoryItem />} />
+  </Routes>
+</MockProvider>
+```
+
+### Unauthorized Access
+
+This example demonstrates the component's access control, displaying an unauthorized message when a non-admin user attempts to access the edit page.
+
+```jsx
+<MockProvider mocks={mocksWithNonAdmin} initialRoute="/inventory/inv123/edit">
+  <Routes>
+    <Route path="/inventory/:id/edit" element={<EditInventoryItem />} />
+  </Routes>
+</MockProvider>

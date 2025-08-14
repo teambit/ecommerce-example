@@ -1,0 +1,57 @@
+.heading {
+  margin: 0;
+  font-family: var(--typography-font-family);
+  color: var(--colors-text-primary);
+  font-weight: var(--typography-font-weight-bold);
+  line-height: var(--typography-line-height-heading);
+}
+
+.level1 {
+  font-size: var(--typography-sizes-heading-h1);
+  margin-bottom: var(--spacing-medium);
+  letter-spacing: var(--typography-letter-spacing-tight);
+}
+
+.level2 {
+  font-size: var(--typography-sizes-heading-h2);
+  margin-bottom: var(--spacing-default);
+  letter-spacing: var(--typography-letter-spacing-tight);
+}
+
+.level3 {
+  font-size: var(--typography-sizes-heading-h3);
+  margin-bottom: var(--spacing-small);
+  letter-spacing: var(--typography-letter-spacing-normal);
+}
+
+.level4 {
+  font-size: var(--typography-sizes-heading-h4);
+  margin-bottom: var(--spacing-small);
+  letter-spacing: var(--typography-letter-spacing-normal);
+}
+
+.level5 {
+  font-size: var(--typography-sizes-heading-h5);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: var(--typography-letter-spacing-normal);
+}
+
+.level6 {
+  font-size: var(--typography-sizes-heading-h6);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: var(--typography-letter-spacing-normal);
+}
+
+@media (max-width: 480px) {
+  .level1 {
+    font-size: var(--typography-sizes-heading-h2);
+  }
+  
+  .level2 {
+    font-size: var(--typography-sizes-heading-h3);
+  }
+  
+  .level3 {
+    font-size: var(--typography-sizes-heading-h4);
+  }
+}

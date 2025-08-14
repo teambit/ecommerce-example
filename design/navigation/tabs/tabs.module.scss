@@ -1,0 +1,91 @@
+.tabsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tabList {
+  display: flex;
+  position: relative;
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  overflow-x: auto;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tabItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  padding: var(--spacing-default) var(--spacing-medium);
+  color: var(--colors-text-secondary);
+  background: transparent;
+  border: none;
+  font-family: var(--typography-font-family);
+  font-size: var(--typography-sizes-body-default);
+  font-weight: var(--typography-font-weight-medium);
+  cursor: var(--interactions-cursor-pointer);
+  position: relative;
+  transition: 
+    color var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-in-out),
+    background-color var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-in-out);
+  
+  &:hover:not(.disabledTab) {
+    color: var(--colors-primary-hover);
+  }
+  
+  &:focus {
+    outline: none;
+  }
+  
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--borders-focus-width) var(--borders-focus-color);
+  }
+}
+
+.activeTab {
+  color: var(--colors-primary-default);
+  font-weight: var(--typography-font-weight-semi-bold);
+  
+  .activeIndicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--colors-primary-default);
+  }
+}
+
+.disabledTab {
+  color: var(--colors-text-secondary);
+  opacity: var(--effects-opacity-disabled);
+  cursor: var(--interactions-cursor-disabled);
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.tabContent {
+  padding: var(--spacing-medium);
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .tabItem {
+    padding: var(--spacing-small) var(--spacing-default);
+    font-size: var(--typography-sizes-body-small);
+  }
+  
+  .tabContent {
+    padding: var(--spacing-default);
+  }
+}

@@ -1,0 +1,74 @@
+---
+labels: [product, entity]
+description: A component for a Product entity, supports serialization and de-serialization of Product objects and can be used from both backend and frontend.
+---
+
+A component for a Product entity, supports serialization and de-serialization of Product objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Install and use the component in your code:
+
+```ts
+import { Product } from '@acme/product.product';
+
+const product = Product.from({
+  id: '123',
+  name: 'Test Product',
+  description: 'A test product',
+  price: 20,
+  imageUrl: 'http://example.com/image.jpg',
+  categoryId: 'test'
+});
+```
+
+## Creating a Product
+
+Use the `Product.from` method to create a new product instance:
+
+```ts
+import { Product } from '@acme/product.product';
+
+const productData = {
+  id: '456',
+  name: 'Sample Product',
+  description: 'A sample product description',
+  price: 25,
+  imageUrl: 'http://example.com/sample.jpg',
+  categoryId: 'sample'
+};
+
+const product = Product.from(productData);
+console.log(product.name); // Outputs: Sample Product
+```
+
+## Serializing a Product
+
+Demonstrates how to serialize a `Product` object into a plain object using the `toObject` method:
+
+```ts
+import { Product } from '@acme/product.product';
+
+const product = Product.from({
+  id: '789',
+  name: 'Another Product',
+  description: 'Another product description',
+  price: 30,
+  imageUrl: 'http://example.com/another.jpg',
+  categoryId: 'another'
+});
+
+const productObject = product.toObject();
+console.log(productObject.name); // Outputs: Another Product
+```
+
+## Mock data
+
+You can use product mock data for development and testing purposes using the `mockProducts` API.
+
+```ts
+import { mockProducts } from '@acme/product.product';
+
+const products = mockProducts();
+console.log(products);

@@ -1,0 +1,61 @@
+---
+labels: ['entity', 'user']
+description: 'A User entity with fields for id, email, username, and other relevant user information.'
+---
+
+A component for a User entity, supports serialization and de-serialization of User objects and can be used from
+both backend and frontend.
+
+## Get started
+
+Create and use the component in your code:
+
+```ts
+import { User } from './user.js';
+
+const user = User.from({
+  id: '123',
+  email: 'test@example.com',
+  username: 'testuser'
+});
+
+console.log(user.email); // test@example.com
+```
+
+## Mock data
+
+You can use user mock data for development and testing purposes using the `mockUser` and `mockUsers` APIs.
+
+```ts
+import { mockUser, mockUsers } from './user.mock.js';
+
+// Create a single mock user
+const user = mockUser();
+console.log(user);
+
+// Create multiple mock users
+const users = mockUsers(3);
+console.log(users);
+```
+
+## Updating User Details
+
+Example of updating user details using the `User` class methods.
+
+```ts
+import { User } from './user.js';
+
+const initialUser = User.from({
+  id: '456',
+  email: 'old@example.com',
+  username: 'olduser'
+});
+
+const updatedUser = User.from({
+  ...initialUser.toObject(),
+  email: 'new@example.com',
+  username: 'newuser'
+});
+
+console.log(updatedUser.email); // new@example.com
+console.log(updatedUser.username); // newuser

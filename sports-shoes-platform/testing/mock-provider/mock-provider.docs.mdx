@@ -1,0 +1,40 @@
+---
+description: Provides a mock environment for testing components, including routing, theming, and Apollo Client mocking.
+labels: [react, provider, testing, mock]
+---
+
+## Basic Usage
+
+The `MockProvider` component simplifies testing by wrapping components in a mock environment. This includes a `MemoryRouter` for navigation, a theme provider, and `Apollo Client`'s `MockedProvider` for GraphQL mocking.
+
+```jsx
+<MockProvider>
+  <div>My Component</div>
+</MockProvider>
+```
+
+## Mocking Context Values
+
+Use the `useIsMock` hook to conditionally render content based on whether the component is running in a mocked context.
+
+```jsx
+import { useIsMock } from './use-is-mock.js';
+
+const MyComponent = () => {
+  const isMock = useIsMock();
+  return <div>{isMock ? 'Mocked Data' : 'Real Data'}</div>;
+};
+
+<MockProvider>
+  <MyComponent />
+</MockProvider>
+```
+
+## Disabling Theme
+
+The `noTheme` prop can be used to disable the theme provider, which is useful for testing components in isolation.
+
+```jsx
+<MockProvider noTheme>
+  <div>Component without Theme</div>
+</MockProvider>

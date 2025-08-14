@@ -1,0 +1,87 @@
+---
+description: A React Hook for fetching and managing order data using GraphQL.
+labels: [hook, react, graphql, orders]
+---
+
+## Usage
+
+### Listing Orders
+
+This example demonstrates how to use the `useListOrders` hook to fetch a list of orders with optional pagination and filtering.
+
+```tsx
+const OrderList = () => {
+  const { orders, loading, error } = useListOrders({ limit: 10, offset: 0, status: "PENDING" });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <ul>
+      {orders?.map((order) => (
+        <li key={order.id}>Order ID: {order.id}, Status: {order.status}, Total: {order.total}</li>
+      ))}
+    </ul>
+  );
+};
+```
+
+In this example, the `useListOrders` hook is used to fetch a list of orders with a limit of 10, an offset of 0, and a status of "PENDING". The component then renders a list of orders, displaying their ID, status, and total.
+
+### Retrieving a Single Order
+
+This example demonstrates how to use the `useGetOrder` hook to fetch a single order by its ID.
+
+```tsx
+const OrderDetails = ({ orderId }: { orderId: string }) => {
+  const { order, loading, error } = useGetOrder({ id: orderId });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  if (!order) return <p>Order not found</p>;
+
+  return (
+    <div>
+      <h2>Order Details</h2>
+      <p>Order ID: {order.id}</p>
+      <p>Status: {order.status}</p>
+      <p>Total: {order.total}</p>
+    </div>
+  );
+};
+```
+
+Here, the `useGetOrder` hook is used to fetch a single order by its ID. The component then renders the order details, including the order ID, status, and total.
+
+### Creating a New Order
+
+This example demonstrates how to use the `useCreateOrder` hook to create a new order.
+
+```tsx
+const CreateOrder = () => {
+  const { createOrder, loading, error } = useCreateOrder();
+
+  const handleCreateOrder = async () => {
+    try {
+      await createOrder({
+        items: [{ productId: "1", quantity: 2, price: 50 }],
+        total: 100,
+      });
+      alert("Order created successfully!");
+    } catch (err) {
+      console.error("Failed to create order", err);
+    }
+  };
+
+  return (
+    <div>
+      <button onClick={handleCreateOrder} disabled={loading}>
+        {loading ? "Creating..." : "Create Order"}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </div>
+  );
+};
+```
+
+In this example, the `useCreateOrder` hook is used to create a new order. The `handleCreateOrder` function is called when the button is clicked, and it calls the `createOrder` function with the order details.

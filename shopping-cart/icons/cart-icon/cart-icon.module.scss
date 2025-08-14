@@ -1,0 +1,37 @@
+.cartIconContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: var(--interactions-cursor-pointer);
+  transition: transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+
+  &:hover {
+    transform: scale(var(--interactions-hover-effect-scale, 1.05));
+  }
+}
+
+.cartIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--colors-text-primary);
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: var(--borders-radius-circle);
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+  font-size: var(--typography-sizes-caption-default);
+  font-weight: var(--typography-font-weight-semi-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--effects-shadows-xs);
+}

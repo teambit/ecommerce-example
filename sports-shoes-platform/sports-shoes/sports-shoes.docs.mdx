@@ -1,0 +1,131 @@
+---
+labels: [sports-shoes, harmony, platform]
+description: A Sports Shoes Harmony platform.
+---
+
+The Sports Shoes platform composition. Composes the Sports Shoes platform features into a unified and executable platform.
+
+## Run the platform
+
+Run the Sports Shoes platform by running the following commands:
+
+```bash
+bit use sports-shoes
+```
+
+Run the platform:
+
+```bash
+bit run sports-shoes
+```
+
+Your platform is now listening to url shown in the command output.
+
+## Composed Aspects
+
+The Sports Shoes platform composes the following aspects:
+
+- **Products** - Manage the product catalog including products and categories.
+- **Sports Shoes Platform** - Core platform functionality and user management.
+- **Search** - Search capabilities across the platform.
+- **Shopping Cart** - Shopping cart functionality for users.
+
+## Compose aspects
+
+You can create and compose new Aspects to the Sports Shoes platform by adding them to the `aspects` property in `sports-shoes.bit-app.ts`:
+
+```ts
+import { OrdersAspect } from '@shop-online/orders.orders';
+
+export const SportsShoes = HarmonyPlatform.from({
+  name: 'sports-shoes',
+
+  aspects: [
+    ProductsAspect,
+    SportsShoesPlatformAspect,
+    SearchAspect,
+    ShoppingCartAspect,
+    // your new platform feature.
+    OrdersAspect,
+  ],
+});
+```
+
+## Usage Examples
+
+### Basic Configuration
+
+This example demonstrates the basic configuration of the Sports Shoes platform with all core aspects included.
+
+```ts
+import { HarmonyPlatform } from '@bitdev/harmony.harmony-platform';
+import { ProductsAspect } from '@shop-online/products.products';
+import { SportsShoesPlatformAspect } from '@shop-online/sports-shoes-platform.sports-shoes-platform';
+import { SearchAspect } from '@shop-online/search.search';
+import { ShoppingCartAspect } from '@shop-online/shopping-cart.shopping-cart';
+
+export const SportsShoes = HarmonyPlatform.from({
+  name: 'sports-shoes',
+
+  aspects: [
+    ProductsAspect,
+    SportsShoesPlatformAspect,
+    SearchAspect,
+    ShoppingCartAspect,
+  ],
+});
+```
+
+### Adding a New Aspect
+
+This example shows how to add a new aspect, such as an `OrdersAspect`, to extend the platform's functionality.
+
+```ts
+import { HarmonyPlatform } from '@bitdev/harmony.harmony-platform';
+import { ProductsAspect } from '@shop-online/products.products';
+import { SportsShoesPlatformAspect } from '@shop-online/sports-shoes-platform.sports-shoes-platform';
+import { SearchAspect } from '@shop-online/search.search';
+import { ShoppingCartAspect } from '@shop-online/shopping-cart.shopping-cart';
+import { OrdersAspect } from '@shop-online/orders.orders';
+
+export const SportsShoes = HarmonyPlatform.from({
+  name: 'sports-shoes',
+
+  aspects: [
+    ProductsAspect,
+    SportsShoesPlatformAspect,
+    SearchAspect,
+    ShoppingCartAspect,
+    OrdersAspect, // Added OrdersAspect
+  ],
+});
+```
+
+### Customizing the Platform Metadata
+
+This example demonstrates how to customize the platform's metadata, such as the name, slogan, domain, and logo.
+
+```ts
+import { HarmonyPlatform } from '@bitdev/harmony.harmony-platform';
+import { SymphonyPlatformAspect } from '@bitdev/symphony.symphony-platform';
+import { ProductsAspect } from '@shop-online/products.products';
+import { SportsShoesPlatformAspect } from '@shop-online/sports-shoes-platform.sports-shoes-platform';
+import { SearchAspect } from '@shop-online/search.search';
+import { ShoppingCartAspect } from '@shop-online/shopping-cart.shopping-cart';
+
+export const SportsShoes = HarmonyPlatform.from({
+  name: 'sports-shoes',
+  platform: [SymphonyPlatformAspect, {
+    name: 'Custom Sports Shoes',
+    slogan: 'Experience the Difference',
+    domain: 'custom-sports-shoes.shop-online.com',
+    logo: 'https://example.com/custom-logo.svg',
+  }],
+
+  aspects: [
+    ProductsAspect,
+    SportsShoesPlatformAspect,
+    SearchAspect,
+    ShoppingCartAspect,
+  ],
+});

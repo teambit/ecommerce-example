@@ -1,0 +1,39 @@
+---
+description: An admin page component for editing an existing product.
+labels: [admin, product, edit, form]
+---
+
+## EditProduct
+
+The `EditProduct` component allows administrators to modify existing product details, such as name, description, price, image URL, and category. It fetches product data and categories using custom hooks and provides a form to update the product information.
+
+### Usage
+
+To use the `EditProduct` component, you need to wrap it within a `PageLayout` and ensure the user has admin privileges.
+
+```jsx
+<EditProduct />
+```
+
+### Editing a Product
+
+This example demonstrates the basic usage of the `EditProduct` component. It renders a form populated with existing product data, allowing an admin to modify the product details and save the changes.
+
+```jsx
+<EditProduct />
+```
+
+### Loading State
+
+This example shows the loading state of the `EditProduct` component while fetching product data and categories. A loading message is displayed to indicate that the data is being retrieved.
+
+```jsx
+<EditProduct />
+```
+
+### Unauthorized Access
+
+This example demonstrates the scenario when a non-admin user tries to access the `EditProduct` component. An unauthorized access message is displayed, and the user is redirected to the product details page.
+
+```jsx
+<EditProduct />

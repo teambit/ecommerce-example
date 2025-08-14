@@ -1,0 +1,91 @@
+.section {
+  position: relative;
+  padding: var(--spacing-large) var(--spacing-default);
+  transition: background-color var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-out);
+  
+  @media (min-width: 480px) {
+    padding: var(--spacing-xl) var(--spacing-medium);
+  }
+  
+  @media (min-width: 1024px) {
+    padding: var(--spacing-xxl) var(--spacing-large);
+  }
+}
+
+.container {
+  max-width: var(--layout-max-content-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  margin-bottom: var(--spacing-large);
+}
+
+.caption {
+  color: var(--colors-accent-default);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--typography-letter-spacing-wide);
+}
+
+.title {
+  margin-bottom: var(--spacing-small);
+  color: var(--colors-text-primary);
+}
+
+.subtitle {
+  color: var(--colors-text-secondary);
+  max-width: 800px;
+}
+
+.content {
+  position: relative;
+}
+
+/* Background variations */
+.backgroundDefault {
+  background-color: var(--colors-surface-background);
+}
+
+.backgroundPrimary {
+  background-color: var(--colors-primary-default);
+  
+  .title,
+  .subtitle,
+  .caption {
+    color: var(--colors-text-inverse) !important;
+  }
+}
+
+.backgroundSecondary {
+  background-color: var(--colors-surface-secondary);
+}
+
+/* Alignment variations */
+.alignLeft {
+  .header {
+    text-align: left;
+  }
+}
+
+.alignCenter {
+  .header {
+    text-align: center;
+    
+    .subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.alignRight {
+  .header {
+    text-align: right;
+    
+    .subtitle {
+      margin-left: auto;
+    }
+  }
+}

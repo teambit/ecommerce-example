@@ -1,0 +1,65 @@
+---
+description: A responsive page layout component with content area and inner navigation, designed for sports shoes e-commerce platform.
+labels: [layout, page, navigation, seo]
+---
+
+## Basic Usage
+
+The `PageLayout` component provides a basic structure for a page with a title and content area. It also injects SEO meta tags into the head of the document.
+
+```jsx
+<MemoryRouter>
+  <ShopOnlineTheme>
+    <PageLayout
+      title="Nike Running Shoes | Shop Online"
+      description="Explore our collection of Nike running shoes for maximum comfort and performance."
+    >
+      <div style={{ padding: '20px', textAlign: 'center' }}>
+        <h2>Nike Air Zoom Collection</h2>
+        <p>Discover our latest running shoes with Nike Air Zoom technology.</p>
+      </div>
+    </PageLayout>
+  </ShopOnlineTheme>
+</MemoryRouter>
+```
+
+## With Navigation Tabs
+
+The component can include navigation tabs for organizing content into categories.
+
+```jsx
+<MemoryRouter>
+  <ShopOnlineTheme>
+    <PageLayout
+      title="Nike Sports Shoes | Categories"
+      description="Browse Nike sports shoes by category - running, basketball, and training options available."
+      navigationTabs={[
+        { id: 'running', label: 'Running', content: <div>Running Content</div> },
+        { id: 'basketball', label: 'Basketball', content: <div>Basketball Content</div> },
+      ]}
+      defaultActiveTabId="running"
+    />
+  </ShopOnlineTheme>
+</MemoryRouter>
+```
+
+## Full SEO Setup
+
+Demonstrates a comprehensive SEO setup with title, description, keywords, and canonical URL.
+
+```jsx
+<MemoryRouter>
+  <ShopOnlineTheme>
+    <PageLayout
+      title="Nike Air Jordan | Limited Edition Collection"
+      description="Exclusive Air Jordan limited edition collection now available. Premium basketball shoes with iconic design."
+      keywords="nike, air jordan, basketball shoes, limited edition, premium sneakers"
+      canonicalUrl="https://shop-online.com/nike/air-jordan-collection"
+    >
+      <div style={{ padding: '20px', textAlign: 'center' }}>
+        <h1>Air Jordan Collection</h1>
+        <p>The legendary basketball shoes worn by Michael Jordan, now available in limited edition colorways.</p>
+      </div>
+    </PageLayout>
+  </ShopOnlineTheme>
+</MemoryRouter>

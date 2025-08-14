@@ -1,0 +1,136 @@
+---
+description: An admin page component for managing orders, with filtering and update capabilities. Requires admin authentication.
+labels: [order, management, admin, page]
+---
+
+## Basic Usage
+
+The `OrderManagement` component displays a list of orders with options to filter them by status, date range, and user ID. It requires the user to be authenticated as an admin to access the order data.
+
+```jsx
+<OrderManagement />
+```
+
+### Example: Displaying Order List
+
+This example demonstrates how to render the `OrderManagement` component, which fetches order data and displays it in a list. MockProvider is used to simulate authentication and order data.
+
+```jsx
+<MockProvider
+  auth={{
+    isAuthenticated: true,
+    isAdmin: true,
+    user: { id: 'admin1', name: 'Admin User', email: 'admin@example.com' }
+  }}
+  orders={{
+    orders: [
+      {
+        id: 'ORD12345',
+        status: 'processing',
+        userId: 'user123',
+        customerName: 'John Doe',
+        total: 259.99,
+        items: 3,
+        createdAt: '2023-06-15T10:30:00Z'
+      },
+      {
+        id: 'ORD12346',
+        status: 'delivered',
+        userId: 'user456',
+        customerName: 'Jane Smith',
+        total: 189.99,
+        items: 2,
+        createdAt: '2023-06-12T14:45:00Z'
+      },
+      {
+        id: 'ORD12347',
+        status: 'pending',
+        userId: 'user789',
+        customerName: 'Mike Johnson',
+        total: 349.50,
+        items: 4,
+        createdAt: '2023-06-17T09:15:00Z'
+      }
+    ],
+    loading: false,
+    error: null
+  }}
+>
+  <OrderManagement />
+</MockProvider>
+```
+
+## Filtering Orders
+
+The component allows you to filter orders based on status, date range, and user ID. The following example shows how to initialize the component with specific filters.
+
+### Example: Applying Initial Filters
+
+This example showcases how to initialize the `OrderManagement` component with pre-defined filters for status, start date, and end date.
+
+```jsx
+<MockProvider
+  auth={{
+    isAuthenticated: true,
+    isAdmin: true,
+    user: { id: 'admin1', name: 'Admin User', email: 'admin@example.com' }
+  }}
+  orders={{
+    orders: [
+      {
+        id: 'ORD12345',
+        status: 'pending',
+        userId: 'user123',
+        customerName: 'John Doe',
+        total: 259.99,
+        items: 3,
+        createdAt: '2023-06-15T10:30:00Z'
+      },
+      {
+        id: 'ORD12346',
+        status: 'pending',
+        userId: 'user456',
+        customerName: 'Jane Smith',
+        total: 189.99,
+        items: 2,
+        createdAt: '2023-06-12T14:45:00Z'
+      }
+    ],
+    loading: false,
+    error: null
+  }}
+>
+  <OrderManagement
+    initialFilters={{
+      status: 'pending',
+      startDate: '2023-06-01',
+      endDate: '2023-06-30',
+      userId: ''
+    }}
+  />
+</MockProvider>
+```
+
+## Handling Loading and Error States
+
+The component provides visual feedback for loading and error states. The following example demonstrates how to display a loading or error message.
+
+### Example: Displaying Loading State
+
+This example shows how the `OrderManagement` component displays a loading message while fetching order data.
+
+```jsx
+<MockProvider
+  auth={{
+    isAuthenticated: true,
+    isAdmin: true,
+    user: { id: 'admin1', name: 'Admin User', email: 'admin@example.com' }
+  }}
+  orders={{
+    orders: [],
+    loading: true,
+    error: null
+  }}
+>
+  <OrderManagement />
+</MockProvider>

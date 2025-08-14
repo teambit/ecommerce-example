@@ -1,0 +1,50 @@
+---
+description: A customizable select list component for React applications.
+labels: [form, select, list]
+---
+
+## Basic Usage
+
+The `SelectList` component allows users to select a single option from a list of available choices.
+
+```jsx
+const options = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'orange', label: 'Orange' }
+];
+
+<SelectList options={options} placeholder="Select a fruit" />
+```
+
+## With Selected Value
+
+You can set a default selected value using the `value` prop.
+
+```jsx
+const options = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'orange', label: 'Orange' }
+];
+
+<SelectList options={options} value="banana" placeholder="Select a fruit" />
+```
+
+## With Label and Error
+
+The component supports labels and error messages for improved user experience.
+
+```jsx
+const options = [
+  { value: 'red', label: 'Red' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'green', label: 'Green' }
+];
+
+<SelectList 
+  options={options} 
+  label="Select a color" 
+  placeholder="Choose a color" 
+  error="Please select a color"
+/>

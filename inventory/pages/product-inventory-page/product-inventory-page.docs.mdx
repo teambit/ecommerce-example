@@ -1,0 +1,31 @@
+---
+description: Displays inventory information for a specific product, including stock levels and reorder options.
+labels: [inventory, product, stock]
+---
+
+## Usage
+
+The `ProductInventoryPage` component fetches and displays inventory details for a given product. It allows users to view stock levels, update quantities, and initiate reorder requests.
+
+### Basic Example
+
+This example shows how to use the `ProductInventoryPage` component with a mock `productId` to display inventory information.
+
+```jsx
+<ProductInventoryPage productId="product1" />
+```
+
+### Displaying Low Stock Items
+
+This example demonstrates how the component can be used to display items with low stock levels, which can be useful for identifying products that need reordering.
+
+```jsx
+<ProductInventoryPage productId="product2" />
+```
+
+### Handling Empty Inventory
+
+This example illustrates how the component handles the scenario where no inventory items are found for a specific product, providing a user-friendly message.
+
+```jsx
+<ProductInventoryPage productId="product3" />

@@ -1,0 +1,41 @@
+---
+description: A flexible layout component for arranging elements in rows and columns.
+labels: [layout, flex, container]
+---
+
+The `Flex` component provides a simple and intuitive way to create flexible layouts. It's a wrapper around the CSS `flexbox` properties, allowing you to easily control the alignment, direction, and wrapping of its children.
+
+## Basic Usage
+
+Use the `Flex` component to create a simple row layout.
+
+```jsx
+<Flex>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</Flex>
+```
+
+## Column Layout
+
+Set the `direction` prop to `column` to arrange items vertically.
+
+```jsx
+<Flex direction="column" gap={10}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</Flex>
+```
+
+## Centered Content
+
+Use the `justifyContent` and `alignItems` props to center content both horizontally and vertically.
+
+```jsx
+<Flex justifyContent="center" alignItems="center" style={{ height: '200px', background: 'var(--colors-surface-background)' }}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</Flex>

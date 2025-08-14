@@ -1,0 +1,92 @@
+.cartItem {
+  padding: var(--spacing-default);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  transition: background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  
+  &:hover {
+    background-color: var(--colors-surface-secondary);
+  }
+}
+
+.container {
+  width: 100%;
+}
+
+.imageContainer {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--borders-radius-medium);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.productName {
+  margin: 0;
+  font-size: var(--typography-sizes-heading-h4);
+  font-weight: var(--typography-font-weight-semi-bold);
+  color: var(--colors-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.price {
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--colors-text-primary);
+  font-size: var(--typography-sizes-body-large);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-medium);
+}
+
+.quantityInput {
+  width: 70px;
+  text-align: center;
+}
+
+.removeButton {
+  background-color: var(--colors-status-negative-subtle);
+  color: var(--colors-status-negative-default);
+  border: none;
+  padding: var(--spacing-xs) var(--spacing-small);
+  border-radius: var(--borders-radius-small);
+  cursor: var(--interactions-cursor-pointer);
+  font-weight: var(--typography-font-weight-medium);
+  transition: 
+    background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  
+  &:hover {
+    background-color: var(--colors-status-negative-default);
+    color: var(--colors-text-inverse) !important;
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .actions {
+    width: 100%;
+    margin-top: var(--spacing-small);
+    justify-content: space-between;
+  }
+}

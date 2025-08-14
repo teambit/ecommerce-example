@@ -1,0 +1,29 @@
+---
+description: A cart icon component with an optional item count badge.
+labels: [ecommerce, icon, cart]
+---
+
+The `CartIcon` component displays a shopping cart icon with an optional badge indicating the number of items in the cart.
+
+## Basic Cart Icon
+
+A simple cart icon:
+
+```jsx
+<CartIcon />
+```
+
+## Cart Icon with Item Count
+
+Displaying the number of items in the cart using the `itemCount` property:
+
+```jsx
+<CartIcon itemCount={3} />
+```
+
+## Cart Icon with Custom Color
+
+Customizing the color of the cart icon:
+
+```jsx
+<CartIcon color="var(--colors-primary-default)" itemCount={4} />

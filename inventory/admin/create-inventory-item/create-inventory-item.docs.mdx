@@ -1,0 +1,35 @@
+---
+description: A form for admin users to create new inventory items. It includes fields for product ID, quantity in stock, location, and reorder level.
+labels: [form, admin, inventory]
+---
+
+## Usage
+
+The `CreateInventoryItem` component provides a form for creating new inventory items. It is designed for use by admin users and includes fields for product ID, quantity in stock, location, and reorder level.
+
+### Basic Form
+
+This example shows the basic usage of the `CreateInventoryItem` component. It renders a form with all the necessary fields for creating a new inventory item.
+
+```jsx
+<CreateInventoryItem />
+```
+
+### Prefilled Form
+
+This example shows how to pre-fill the product ID field. This can be useful when creating an inventory item for a specific product.
+
+```jsx
+<CreateInventoryItem productId="prod-1" />
+```
+
+### Handling Success
+
+This example demonstrates how to handle the successful creation of an inventory item using the `onSuccess` prop. The `onSuccess` callback is called with the new inventory item data when the form is submitted successfully.
+
+```jsx
+const handleSuccess = (item) => {
+  console.log('Item created:', item);
+};
+
+<CreateInventoryItem onSuccess={handleSuccess} />

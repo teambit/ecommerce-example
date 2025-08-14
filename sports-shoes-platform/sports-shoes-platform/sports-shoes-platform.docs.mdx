@@ -1,0 +1,54 @@
+---
+description: A platform aspect for managing users, authentication, and core features of a sports shoes e-commerce platform.
+labels: [aspect, platform, authentication, user-management]
+---
+
+### Usage
+
+The `SportsShoesPlatformAspect` provides a foundation for building a sports shoes e-commerce platform. It offers APIs for user management (signup, login, logout, update, and retrieval) and integrates with the platform's layout, including the header and user bar.
+
+### Registering a Route
+
+You can register custom routes within the platform using the `registerRoute` API. This allows you to add new pages and functionalities to the e-commerce platform.
+
+```jsx
+// Example: Registering a new route for a product details page
+sportsShoesPlatform.registerRoute([
+  {
+    path: '/product/:productId',
+    name: 'product-details',
+    component: () => <div>Product Details</div> // Replace with your ProductDetails component
+  }
+]);
+```
+
+### Adding a Header Link
+
+To enhance navigation, you can register new header links using the `registerHeaderLink` API. This adds links to the header, allowing users to navigate to different sections of the platform.
+
+```jsx
+// Example: Adding a link to a sale page in the header
+sportsShoesPlatform.registerHeaderLink([
+  {
+    name: 'sale',
+    label: 'Sale',
+    href: '/sale',
+    weight: 4
+  }
+]);
+```
+
+### Customizing the User Bar
+
+The user bar can be customized by registering new menu items using the `registerUserBarMenuItem` API. This allows you to add custom actions or links to the user's profile or account settings.
+
+```jsx
+// Example: Adding a link to the user's order history
+sportsShoesPlatform.registerUserBarMenuItem([
+  {
+    name: 'order-history',
+    label: 'Order History',
+    href: '/user/orders',
+    weight: 1
+  }
+]);

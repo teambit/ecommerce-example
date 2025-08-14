@@ -1,0 +1,70 @@
+---
+labels: [product, category, entity]
+description: A Product Category entity with properties such as ID, name, and description.
+---
+
+A component for a Product Category entity, supporting serialization and de-serialization of Product Category objects, usable from both backend and frontend.
+
+## Get started
+
+Install and use the component:
+
+```ts
+import { ProductCategory } from '@acme/product.entities.product-category';
+
+const productCategory = ProductCategory.from({
+  id: '123',
+  name: 'Running Shoes',
+  description: 'High-performance shoes for running'
+});
+```
+
+## Usage examples
+
+### Creating a product category
+
+This example shows how to create a new `ProductCategory` instance using the `ProductCategory.from()` method.
+
+```ts
+import { ProductCategory } from '@acme/product.entities.product-category';
+
+const plainCategory = {
+  id: '456',
+  name: 'Basketball Shoes',
+  description: 'Shoes designed for basketball',
+  imageUrl: 'https://example.com/basketball.jpg'
+};
+
+const productCategory = ProductCategory.from(plainCategory);
+
+console.log(productCategory.toObject());
+```
+
+### Serializing a product category
+
+This example demonstrates how to serialize a `ProductCategory` instance into a plain object using the `toObject()` method.
+
+```ts
+import { ProductCategory } from '@acme/product.entities.product-category';
+
+const productCategory = new ProductCategory(
+  '789',
+  'Training Shoes',
+  'Shoes for various workout activities',
+  'https://example.com/training.jpg'
+);
+
+const serializedCategory = productCategory.toObject();
+
+console.log(serializedCategory);
+```
+
+### Mock data
+
+You can use `mockProductCategories` for development and testing purposes.
+
+```ts
+import { mockProductCategories } from '@acme/product.entities.product-category';
+
+const productCategories = mockProductCategories();
+console.log(productCategories);

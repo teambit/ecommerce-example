@@ -1,0 +1,78 @@
+.paragraph {
+  margin: 0 0 var(--spacing-default) 0;
+  font-family: var(--typography-font-family);
+  line-height: var(--typography-line-height-base);
+  letter-spacing: var(--typography-letter-spacing-normal);
+  max-width: 70ch;
+}
+
+// Size variants
+.sizeSmall {
+  font-size: var(--typography-sizes-body-small);
+}
+
+.sizeDefault {
+  font-size: var(--typography-sizes-body-default);
+}
+
+.sizeLarge {
+  font-size: var(--typography-sizes-body-large);
+}
+
+// Weight variants
+.weightRegular {
+  font-weight: var(--typography-font-weight-regular);
+}
+
+.weightMedium {
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.weightBold {
+  font-weight: var(--typography-font-weight-bold);
+}
+
+// Color variants
+.colorPrimary {
+  color: var(--colors-text-primary);
+}
+
+.colorSecondary {
+  color: var(--colors-text-secondary);
+}
+
+.colorAccent {
+  color: var(--colors-accent-default);
+}
+
+// Alignment variants
+.alignLeft {
+  text-align: left;
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.alignJustify {
+  text-align: justify;
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .paragraph {
+    max-width: 100%;
+  }
+  
+  .sizeDefault {
+    font-size: var(--typography-sizes-body-small);
+  }
+  
+  .sizeLarge {
+    font-size: var(--typography-sizes-body-default);
+  }
+}

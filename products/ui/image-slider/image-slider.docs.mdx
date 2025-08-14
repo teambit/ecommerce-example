@@ -1,0 +1,116 @@
+---
+description: A responsive and customizable image slider component.
+labels: [slider, carousel, images, gallery]
+---
+
+A responsive image slider component that displays a series of product images with navigation controls. The component is designed to be visually appealing and fully responsive across different device sizes.
+
+## Basic Usage
+
+Use the component with an array of image URLs:
+
+```tsx
+function MyProductPage() {
+  const productImages = [
+    'https://example.com/product-image-1.jpg',
+    'https://example.com/product-image-2.jpg',
+    'https://example.com/product-image-3.jpg',
+  ];
+
+  return (
+    <ImageSlider 
+      images={productImages} 
+      alt="Product showcase"
+    />
+  );
+}
+```
+
+## Features
+
+### Auto-play functionality
+
+Enable auto-play with a custom interval (in milliseconds):
+
+```tsx live
+import { MockProvider } from '@shop-online/sports-shoes-platform.testing.mock-provider';
+import { ImageSlider } from './image-slider.js';
+
+<MockProvider>
+  <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+    <ImageSlider 
+      images={[
+        'https://images.unsplash.com/photo-1584293485045-3b38c835789c?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxwcm9kdWN0JTIwc2hvZXN8ZW58MXwwfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1579041925269-c0e75d501785?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwyfHxwcm9kdWN0JTIwc2hvZXN8ZW58MXwwfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1585314614250-d213876625e1?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw0fHxwcm9kdWN0JTIwc2hvZXN8ZW58MXwwfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3'
+      ]} 
+      alt="Product showcase"
+      autoPlayInterval={3000}
+    />
+  </div>
+</MockProvider>
+```
+
+### Navigation controls
+
+Customize the navigation experience by showing/hiding arrows and indicators:
+
+```tsx live
+import { MockProvider } from '@shop-online/sports-shoes-platform.testing.mock-provider';
+import { ImageSlider } from './image-slider.js';
+
+<MockProvider>
+  <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+    <ImageSlider 
+      images={[
+        'https://images.unsplash.com/photo-1548111182-8c8189a3aa69?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw4fHxwcm9kdWN0JTIwc2hvZXN8ZW58MXwwfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3',
+        'https://images.unsplash.com/photo-1616449458092-f41670b2367c?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw5fHxwcm9kdWN0JTIwc2hvZXN8ZW58MXwwfHxvcmFuZ2V8MTc0NDE1ODM3NXww&ixlib=rb-4.0.3'
+      ]} 
+      alt="Navigation controls example"
+      showArrows={true}
+      showIndicators={true}
+    />
+  </div>
+</MockProvider>
+```
+
+### Image click handler
+
+Add a click handler to respond when users click on an image:
+
+```tsx
+function MyProductPage() {
+  const productImages = [
+    'https://example.com/product-image-1.jpg',
+    'https://example.com/product-image-2.jpg',
+    'https://example.com/product-image-3.jpg',
+  ];
+
+  return (
+    <ImageSlider 
+      images={productImages} 
+      alt="Product gallery"
+      onImageClick={(index) => {
+        console.log(`Clicked on image at index ${index}`);
+        // Open modal, navigate to detail page, etc.
+      }}
+    />
+  );
+}
+```
+
+## Component API
+
+The component accepts the following properties:
+
+| Property         | Type                      | Default     | Description                                      |
+|------------------|---------------------------|-------------|--------------------------------------------------|
+| images           | string[]                  | []          | Array of image URLs to display                   |
+| alt              | string                    | Product image | Alternative text for images (accessibility)  |
+| autoPlayInterval | number                    | undefined   | Interval for auto-play in milliseconds           |
+| initialSlide     | number                    | 0           | Initial slide index to display                   |
+| showArrows       | boolean                   | true        | Show or hide navigation arrows                   |
+| showIndicators   | boolean                   | true        | Show or hide dot indicators                      |
+| onImageClick     | (index: number) => void   | undefined   | Optional click handler for when an image is clicked |
+| className        | string                    | undefined   | Additional CSS class                             |
+| style            | React.CSSProperties       | undefined   | Additional inline styles                         |

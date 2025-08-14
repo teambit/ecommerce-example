@@ -1,0 +1,96 @@
+---
+description: A component that provides filtering options for search results including category, price range, and size filters.
+labels: [search, filters, category, price, size]
+---
+
+## Basic Usage
+
+This example demonstrates the basic usage of the `SearchFilters` component with categories, price ranges, and sizes.
+
+```jsx
+const categories = [
+  { value: 'running', label: 'Running' },
+  { value: 'basketball', label: 'Basketball' },
+];
+
+const priceRanges = [
+  { value: '0-50', label: '$0 - $50' },
+  { value: '50-100', label: '$50 - $100' },
+];
+
+const sizes = [
+  { value: '7', label: 'US 7' },
+  { value: '8', label: 'US 8' },
+];
+
+<SearchFilters
+  categories={categories}
+  priceRanges={priceRanges}
+  sizes={sizes}
+  onApplyFilters={(filters) => console.log('Applied filters:', filters)}
+  onResetFilters={() => console.log('Filters reset')}
+/>
+```
+
+## With Preselected Values
+
+This example shows how to use the `SearchFilters` component with preselected filter values.
+
+```jsx
+const categories = [
+  { value: 'running', label: 'Running' },
+  { value: 'basketball', label: 'Basketball' },
+];
+
+const priceRanges = [
+  { value: '0-50', label: '$0 - $50' },
+  { value: '50-100', label: '$50 - $100' },
+];
+
+const sizes = [
+  { value: '7', label: 'US 7' },
+  { value: '8', label: 'US 8' },
+];
+
+<SearchFilters
+  categories={categories}
+  priceRanges={priceRanges}
+  sizes={sizes}
+  selectedCategory="basketball"
+  selectedPriceRange="50-100"
+  selectedSize="8"
+  onApplyFilters={(filters) => console.log('Applied filters:', filters)}
+  onResetFilters={() => console.log('Filters reset')}
+/>
+```
+
+## Individual Filter Handlers
+
+This example demonstrates how to handle changes to individual filters using `onCategoryChange`, `onPriceRangeChange`, and `onSizeChange` props.
+
+```jsx
+const categories = [
+  { value: 'running', label: 'Running' },
+  { value: 'basketball', label: 'Basketball' },
+];
+
+const priceRanges = [
+  { value: '0-50', label: '$0 - $50' },
+  { value: '50-100', label: '$50 - $100' },
+];
+
+const sizes = [
+  { value: '7', label: 'US 7' },
+  { value: '8', label: 'US 8' },
+];
+
+<SearchFilters
+  categories={categories}
+  priceRanges={priceRanges}
+  sizes={sizes}
+  onCategoryChange={(category) => console.log('Category changed:', category)}
+  onPriceRangeChange={(priceRange) => console.log('Price range changed:', priceRange)}
+  onSizeChange={(size) => console.log('Size changed:', size)}
+  onApplyFilters={(filters) => console.log('Applied filters:', filters)}
+  onResetFilters={() => console.log('Filters reset')}
+/>

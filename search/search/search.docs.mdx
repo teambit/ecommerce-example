@@ -1,0 +1,95 @@
+---
+description: Provides API for searching products using keywords, with filtering and sorting of search results.
+labels: [search, products, e-commerce]
+---
+
+## Usage Examples
+
+### Basic Search
+
+This example demonstrates a basic search implementation, where users can type a query and retrieve relevant products.
+
+```jsx
+// Implement a search input field
+function SearchInput() {
+  const [query, setQuery] = React.useState('');
+
+  const handleSearch = (event) => {
+    setQuery(event.target.value);
+    // Implement the search logic here, e.g., call a search API
+    console.log('Searching for:', event.target.value);
+  };
+
+  return (
+    <input
+      type="text"
+      placeholder="Search for products..."
+      value={query}
+      onChange={handleSearch}
+    />
+  );
+}
+```
+
+### Filtered Search
+
+This example shows how to add filters to the search functionality, such as category or price range.
+
+```jsx
+// Add filter options
+function FilteredSearch() {
+  const [category, setCategory] = React.useState('');
+  const [priceRange, setPriceRange] = React.useState('');
+
+  const handleCategoryChange = (event) => {
+    setCategory(event.target.value);
+    // Implement the search logic here, e.g., call a search API
+    console.log('Searching by category:', event.target.value);
+  };
+
+  const handlePriceRangeChange = (event) => {
+    setPriceRange(event.target.value);
+    // Implement the search logic here, e.g., call a search API
+    console.log('Searching by price range:', event.target.value);
+  };
+
+  return (
+    <>
+      <select value={category} onChange={handleCategoryChange}>
+        <option value="">All Categories</option>
+        <option value="shoes">Shoes</option>
+        <option value="clothing">Clothing</option>
+      </select>
+      <select value={priceRange} onChange={handlePriceRangeChange}>
+        <option value="">All Prices</option>
+        <option value="0-50">$0 - $50</option>
+        <option value="50-100">$50 - $100</option>
+      </select>
+    </>
+  );
+}
+```
+
+### Sorted Search Results
+
+This example implements sorting functionality, allowing users to sort search results by price, relevance, or other criteria.
+
+```jsx
+// Implement sorting options
+function SortedSearchResults() {
+  const [sortBy, setSortBy] = React.useState('');
+
+  const handleSortChange = (event) => {
+    setSortBy(event.target.value);
+    // Implement the search logic here, e.g., call a search API
+    console.log('Sorting by:', event.target.value);
+  };
+
+  return (
+    <select value={sortBy} onChange={handleSortChange}>
+      <option value="">Relevance</option>
+      <option value="price-asc">Price (Lowest First)</option>
+      <option value="price-desc">Price (Highest First)</option>
+    </select>
+  );
+}

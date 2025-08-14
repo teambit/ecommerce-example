@@ -1,0 +1,84 @@
+---
+description: 'React hooks for obtaining inventory state data.'
+labels: ['hook', 'react', 'inventory']
+---
+
+React hooks for obtaining inventory state data. Includes hooks for fetching inventory items, updating stock levels, and receiving notifications.
+
+## Usage
+
+### Fetching Inventory Items
+
+This example demonstrates how to use the `useInventoryItems` hook to fetch a list of inventory items and display them.
+
+```tsx
+import { useInventoryItems } from './use-inventory.js';
+
+const InventoryList = () => {
+  const { data, loading, error } = useInventoryItems();
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <ul>
+      {data?.map(item => (
+        <li key={item.id}>{item.name} - Stock: {item.stockLevel}</li>
+      ))}
+    </ul>
+  );
+};
+```
+
+### Updating Stock Levels
+
+This example demonstrates how to use the `useAdjustStockLevel` hook to update the stock level of an item.
+
+```tsx
+import { useAdjustStockLevel } from './use-inventory.js';
+
+const StockUpdater = ({ itemId }: { itemId: string }) => {
+  const { adjustStockLevel, loading, error } = useAdjustStockLevel();
+
+  const handleIncreaseStock = async () => {
+    if (adjustStockLevel) {
+      await adjustStockLevel({ id: itemId, quantity: 1 });
+    }
+  };
+
+  if (loading) return <p>Updating stock...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <button onClick={handleIncreaseStock} disabled={loading}>
+      Increase Stock
+    </button>
+  );
+};
+```
+
+### Filtering Inventory Items
+
+This example demonstrates how to use the `useFilteredInventoryItems` hook to filter inventory items based on certain criteria.
+
+```tsx
+import { useFilteredInventoryItems } from './use-inventory.js';
+
+const FilteredInventoryList = () => {
+  const filterOptions = {
+    minPrice: 10,
+    maxPrice: 50,
+  };
+  const { data, loading, error } = useFilteredInventoryItems(filterOptions);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <ul>
+      {data?.map(item => (
+        <li key={item.id}>{item.name} - Price: {item.price}</li>
+      ))}
+    </ul>
+  );
+};

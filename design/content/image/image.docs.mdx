@@ -1,0 +1,46 @@
+---
+description: A responsive image component optimized for sports shoes platforms.
+labels: [image, shoes, product, responsive]
+---
+
+## Basic Image
+
+Displays a simple image with a specified source and alt text. The image is responsive and will fill its container.
+
+```jsx
+<Image 
+  src="https://images.unsplash.com/photo-1584293485045-3b38c835789c?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwc2hvZXMlMjBwcm9kdWN0JTIwc2hvdHxlbnwxfDB8fG9yYW5nZXwxNzQ0MTU4MTAwfDA&ixlib=rb-4.0.3"
+  alt="Running shoes product shot on orange background"
+  width="100%"
+  height="auto"
+/>
+```
+
+## Image with Custom Dimensions
+
+Demonstrates how to set a specific height for the image, while using `objectFit="contain"` to maintain aspect ratio within a container.
+
+```jsx
+<div style={{ maxWidth: '400px' }}>
+  <Image 
+    src="https://images.unsplash.com/photo-1579041925269-c0e75d501785?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHwyfHxydW5uaW5nJTIwc2hvZXMlMjBwcm9kdWN0JTIwc2hvdHxlbnwxfDB8fG9yYW5nZXwxNzQ0MTU4MTAwfDA&ixlib=rb-4.0.3"
+    alt="Orange and black sports shoe product shot"
+    height={300}
+    objectFit="contain"
+  />
+</div>
+```
+
+## Image with Object Fit Cover
+
+Shows how to use `objectFit="cover"` to fill a fixed-size container, cropping the image if necessary to maintain aspect ratio.
+
+```jsx
+<div style={{ maxWidth: '300px', height: '300px' }}>
+  <Image 
+    src="https://images.unsplash.com/photo-1472289065668-ce650ac443d2?ixid=M3w3MDc2NDF8MHwxfHNlYXJjaHw4fHxydW5uaW5nJTIwc2hvZXMlMjBwcm9kdWN0JTIwc2hvdHxlbnwxfDB8fG9yYW5nZXwxNzQ0MTU4MTAwfDA&ixlib=rb-4.0.3"
+    alt="Minimalist pencils on yellow surface"
+    objectFit="cover"
+    style={{ height: '100%' }}
+  />
+</div>

@@ -1,0 +1,104 @@
+.productDetailsPage {
+  width: 100%;
+}
+
+.productContent {
+  padding: var(--spacing-large);
+}
+
+.productContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-large);
+  margin-bottom: var(--spacing-xl);
+  
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.productMedia {
+  border-radius: var(--borders-radius-medium);
+  overflow: hidden;
+  box-shadow: var(--effects-shadows-small);
+}
+
+.productImages {
+  width: 100%;
+  aspect-ratio: var(--products-aspect-ratio);
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-medium);
+}
+
+.productHeader {
+  margin-bottom: var(--spacing-default);
+}
+
+.productName {
+  margin-top: var(--spacing-small);
+  font-weight: var(--typography-font-weight-bold);
+  color: var(--colors-text-primary);
+}
+
+.stockBadge {
+  margin-bottom: var(--spacing-small);
+}
+
+.priceContainer {
+  margin-bottom: var(--spacing-medium);
+}
+
+.productPrice {
+  font-size: var(--typography-sizes-heading-h3);
+  font-weight: var(--typography-font-weight-bold);
+}
+
+.description {
+  margin-bottom: var(--spacing-large);
+}
+
+.actions {
+  margin-top: var(--spacing-medium);
+  display: flex;
+  gap: var(--spacing-medium);
+}
+
+.addToCartButton {
+  min-width: 160px;
+}
+
+.tabContent {
+  margin-top: var(--spacing-large);
+  padding: var(--spacing-medium);
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-medium);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.relatedProductsSection {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-large);
+  border-top: 1px solid var(--borders-default-color);
+}
+
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  gap: var(--spacing-medium);
+  padding: var(--spacing-xl);
+}
+
+.loadingPage,
+.errorPage {
+  max-width: var(--layout-max-content-width);
+  margin: 0 auto;
+}

@@ -1,0 +1,102 @@
+---
+description: A React Hook for managing user authentication state with signup, login, and logout.
+labels: [hook, react, authentication]
+---
+
+A React Hook for managing user authentication state. It provides methods for user login, signup, and logout, utilizing the sports shoes platform's entity for user data management.
+
+## Usage
+
+### Basic Authentication Flow
+
+This example demonstrates a basic authentication flow using the `useAuth` hook. It covers logging in, displaying user information, and logging out.
+
+```tsx
+const AuthComponent = () => {
+  const { user, login, logout, loading, error } = useAuth();
+
+  const handleLogin = async () => {
+    try {
+      await login('testuser', 'password');
+    } catch (err: any) {
+      console.error('Login failed:', err.message);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <div>
+      {user ? (
+        <div>
+          <p>Welcome, {user.username}!</p>
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      ) : (
+        <button onClick={handleLogin}>Login</button>
+      )}
+    </div>
+  );
+};
+```
+
+### User Registration and Signup
+
+This example illustrates how to register a new user using the `signup` function provided by the `useAuth` hook.
+
+```tsx
+const SignupComponent = () => {
+  const { signup, loading, error } = useAuth();
+
+  const handleSignup = async () => {
+    try {
+      await signup('newuser', 'test@example.com', 'password');
+    } catch (err: any) {
+      console.error('Signup failed:', err.message);
+    }
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <div>
+      <button onClick={handleSignup}>Signup</button>
+    </div>
+  );
+};
+```
+
+### Conditional Rendering Based on Authentication State
+
+This example shows how to conditionally render UI elements based on the user's authentication state, providing a seamless user experience.
+
+```tsx
+const AuthStatusComponent = () => {
+  const { user, logout, loading, error } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <div>
+      {user ? (
+        <div>
+          <p>Logged in as {user.username}</p>
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      ) : (
+        <p>Not logged in.</p>
+      )}
+    </div>
+  );
+};

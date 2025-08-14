@@ -1,0 +1,64 @@
+---
+description: A generic icon component for composing consistent icon components.
+labels: [icon, design, base]
+---
+
+## Basic Usage
+
+The `Icon` component can be used to render simple icons with a specified path.
+
+```jsx
+<Icon>
+  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+</Icon>
+```
+
+## Different Sizes
+
+You can specify different sizes for the `Icon` component using the `size` property.
+
+```jsx
+<div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-medium)' }}>
+  <Icon size={16}>
+    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+  </Icon>
+  <Icon size={32}>
+    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+  </Icon>
+  <Icon size={48}>
+    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+  </Icon>
+</div>
+```
+
+## Different Colors
+
+You can change the color of the `Icon` component using the `color` property.
+
+```jsx
+<div style={{ display: 'flex', gap: 'var(--spacing-medium)' }}>
+  <Icon color="var(--colors-primary-default)">
+    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+  </Icon>
+  <Icon color="var(--colors-secondary-default)">
+    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+  </Icon>
+</div>
+```
+
+## With Effects
+
+You can add effects to the `Icon` component using the `flip`, `spin`, and `pulse` properties.
+
+```jsx
+<div style={{ display: 'flex', gap: 'var(--spacing-medium)' }}>
+  <Icon flip>
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+  </Icon>
+  <Icon spin>
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+  </Icon>
+  <Icon pulse>
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+  </Icon>
+</div>

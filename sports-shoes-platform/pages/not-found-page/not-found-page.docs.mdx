@@ -1,0 +1,38 @@
+---
+description: A full-page component to display when a requested page is not found.
+labels: [error, page, not-found]
+---
+
+The `NotFoundPage` component is designed to inform users that the page they requested could not be found. It includes a heading, descriptive text, an optional image, and a link back to the homepage, providing a user-friendly experience when encountering a 404 error.
+
+## Basic Usage
+
+A simple `NotFoundPage` with default messaging and a link back to the homepage.
+
+```jsx
+<NotFoundPage />
+```
+
+## Custom Content
+
+Customize the title, description, and home link text to better match your brand and provide more specific guidance to users.
+
+```jsx
+<NotFoundPage
+  title="Oops! Page Missing"
+  description="We couldn't find the sports shoes you were looking for. Please try a different page or head back to our homepage to browse our collection."
+  homeLinkText="Browse Collection"
+/>
+```
+
+## With Custom Image
+
+Enhance the visual appeal of the `NotFoundPage` by including a custom image that is relevant to your site or brand.
+
+```jsx
+<NotFoundPage
+  imageSrc="https://storage.googleapis.com/shoponline-bucket/assets/404-running-shoes.png"
+  imageAlt="Running shoes not found"
+  title="These Shoes Ran Away!"
+  description="Looks like the shoes you were looking for sprinted off the page. Let's find you some others that won't run away!"
+/>

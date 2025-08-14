@@ -1,0 +1,50 @@
+---
+description: A navigation component to display product categories.
+labels: [navigation, category, products]
+---
+
+## Basic Usage
+
+The `CategoryNavigation` component displays a list of product categories as links. It can be oriented horizontally or vertically and can highlight an active category.
+
+```jsx
+<MockProvider>
+  <CategoryNavigation
+    categories={[
+      { id: '1', name: 'Running', description: 'Running shoes' },
+      { id: '2', name: 'Basketball', description: 'Basketball shoes' },
+    ]}
+  />
+</MockProvider>
+```
+
+## Vertical Navigation
+
+You can change the orientation of the navigation to vertical using the `orientation` prop.
+
+```jsx
+<MockProvider>
+  <CategoryNavigation
+    categories={[
+      { id: '1', name: 'Running', description: 'Running shoes' },
+      { id: '2', name: 'Basketball', description: 'Basketball shoes' },
+    ]}
+    orientation="vertical"
+  />
+</MockProvider>
+```
+
+## Highlighting the Active Category
+
+To highlight the active category, use the `activeCategoryId` prop.
+
+```jsx
+<MockProvider>
+  <CategoryNavigation
+    categories={[
+      { id: '1', name: 'Running', description: 'Running shoes' },
+      { id: '2', name: 'Basketball', description: 'Basketball shoes' },
+    ]}
+    activeCategoryId="2"
+  />
+</MockProvider>

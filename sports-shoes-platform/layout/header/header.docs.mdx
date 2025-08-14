@@ -1,0 +1,56 @@
+---
+description: A customizable header component for sports shoes platform.
+labels: [header, navigation, layout]
+---
+
+A flexible header component designed for sports shoes platforms, capable of displaying navigation links, a logo, user actions, and theme toggler.
+
+## Component Usage
+
+Here's how to integrate the `Header` component into your application:
+
+```jsx
+<Header />
+```
+
+This will render a default header with predefined navigation links, a logo, and a theme toggler.
+
+## Customizing Navigation Links
+
+You can customize the navigation links by passing an array of `HeaderLinkType` objects to the `links` prop:
+
+```jsx
+const customLinks = [
+  { id: '1', label: 'New Arrivals', href: '/new-arrivals' },
+  { id: '2', label: 'Men', href: '/products?gender=men' },
+  { id: '3', label: 'Women', href: '/products?gender=women' },
+  { id: '4', label: 'Kids', href: '/products?gender=kids' },
+  { id: '5', label: 'Sale', href: '/sale' },
+];
+
+<Header links={customLinks} />
+```
+
+This example demonstrates how to replace the default links with a custom set, allowing you to tailor the navigation to your platform's specific needs.
+
+## Adding a User Bar and Actions
+
+Enhance the header with user-specific actions and information using the `userBar` and `actions` props:
+
+```jsx
+const UserBar = () => (
+  <div>
+    <Link href="/cart">Cart (3)</Link>
+    <Link href="/account">My Account</Link>
+  </div>
+);
+
+const actions = [
+  () => <Link href="/wishlist">Wishlist</Link>,
+  () => <Link href="/search">Search</Link>,
+];
+
+<Header userBar={<UserBar />} actions={actions} />
+```
+
+This configuration adds a user bar displaying cart and account links, along with wishlist and search actions, providing users with quick access to essential features.

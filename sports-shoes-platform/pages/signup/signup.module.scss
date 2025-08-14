@@ -1,0 +1,77 @@
+.signupContainer {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--colors-surface-background);
+}
+
+.formWrapper {
+  padding: var(--spacing-large);
+  min-height: 100vh;
+}
+
+.formCard {
+  width: 100%;
+  max-width: 480px;
+  padding: var(--spacing-large);
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-medium);
+  box-shadow: var(--effects-shadows-medium);
+}
+
+.title {
+  font-size: var(--typography-sizes-heading-h2);
+  color: var(--colors-text-primary);
+  margin-bottom: var(--spacing-default);
+  text-align: center;
+}
+
+.subtitle {
+  font-size: var(--typography-sizes-body-medium);
+  color: var(--colors-text-secondary);
+  margin-bottom: var(--spacing-large);
+  text-align: center;
+}
+
+.errorMessage {
+  padding: var(--spacing-default);
+  margin-bottom: var(--spacing-default);
+  background-color: var(--colors-status-negative-subtle);
+  color: var(--colors-status-negative-default);
+  border-radius: var(--borders-radius-small);
+  font-size: var(--typography-sizes-body-default);
+}
+
+.submitButton {
+  margin-top: var(--spacing-default);
+  width: 100%;
+  height: 48px;
+}
+
+.loginLinkContainer {
+  margin-top: var(--spacing-large);
+  text-align: center;
+  font-size: var(--typography-sizes-body-default);
+  color: var(--colors-text-primary);
+}
+
+.loginLink {
+  color: var(--colors-primary-default);
+  text-decoration: none;
+  font-weight: var(--typography-font-weight-medium);
+  
+  &:hover {
+    color: var(--colors-primary-hover);
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 480px) {
+  .formCard {
+    padding: var(--spacing-default);
+    box-shadow: none;
+  }
+  
+  .formWrapper {
+    padding: var(--spacing-default);
+  }
+}

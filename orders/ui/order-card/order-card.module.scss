@@ -1,0 +1,110 @@
+.orderCard {
+  width: 100%;
+  border-radius: var(--borders-radius-medium);
+  transition: transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+              box-shadow var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--effects-shadows-medium);
+  }
+}
+
+.content {
+  padding: var(--spacing-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-default);
+}
+
+.header {
+  margin-bottom: var(--spacing-small);
+}
+
+.mainInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xs);
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--borders-radius-pill);
+  font-size: 12px;
+  font-weight: var(--typography-font-weight-medium);
+  text-transform: uppercase;
+  
+  &[data-status="PENDING"] {
+    background-color: var(--colors-status-info-subtle);
+    color: var(--colors-status-info-default);
+  }
+  
+  &[data-status="CONFIRMED"] {
+    background-color: var(--colors-status-info-subtle);
+    color: var(--colors-status-info-default);
+  }
+  
+  &[data-status="PROCESSING"] {
+    background-color: var(--colors-status-warning-subtle);
+    color: var(--colors-status-warning-default);
+  }
+  
+  &[data-status="SHIPPED"] {
+    background-color: var(--colors-status-info-subtle);
+    color: var(--colors-status-info-default);
+  }
+  
+  &[data-status="DELIVERED"] {
+    background-color: var(--colors-status-positive-subtle);
+    color: var(--colors-status-positive-default);
+  }
+  
+  &[data-status="CANCELLED"] {
+    background-color: var(--colors-status-negative-subtle);
+    color: var(--colors-status-negative-default);
+  }
+  
+  &[data-status="RETURNED"] {
+    background-color: var(--colors-status-warning-subtle);
+    color: var(--colors-status-warning-default);
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-small);
+  padding: var(--spacing-small) 0;
+  border-top: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-small);
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: var(--spacing-small);
+  }
+  
+  .mainInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .statusBadge {
+    margin-top: var(--spacing-xs);
+  }
+}

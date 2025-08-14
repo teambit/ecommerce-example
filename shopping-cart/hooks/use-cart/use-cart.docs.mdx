@@ -1,0 +1,113 @@
+---
+description: A React hook for managing shopping cart data, providing functionalities to fetch, add, update, and remove items.
+labels: [hook, react, shopping cart, GraphQL]
+---
+
+This hook simplifies the integration of shopping cart functionality into your React application. It provides a comprehensive set of tools to manage cart items, leveraging GraphQL for data fetching and mutations.
+
+## Usage
+
+### Fetching Cart Data
+
+This example demonstrates how to fetch and display cart data using the `useCart` hook.
+
+```tsx
+const CartComponent = () => {
+  const { cart, loading, error } = useCart();
+
+  if (loading) {
+    return <p>Loading cart...</p>;
+  }
+
+  if (error) {
+    return <p>Error fetching cart: {error.message}</p>;
+  }
+
+  if (!cart) {
+    return <p>Cart is empty.</p>;
+  }
+
+  return (
+    <div>
+      <h2>Your Cart</h2>
+      <ul>
+        {cart.items.map(item => (
+          <li key={item.id}>
+            Product ID: {item.productId}, Quantity: {item.quantity}, Price: {item.price}
+          </li>
+        ))}
+      </ul>
+      <p>Total: {cart.total}</p>
+    </div>
+  );
+};
+```
+
+This code snippet fetches the cart data and displays the items and total. It also handles loading and error states.
+
+### Adding Items to the Cart
+
+This example showcases how to add items to the cart using the `addItem` function provided by the `useCart` hook.
+
+```tsx
+const AddToCartComponent = () => {
+  const { addItem } = useCart();
+
+  const handleAddToCart = async () => {
+    try {
+      await addItem('product123', 2);
+      alert('Item added to cart!');
+    } catch (error) {
+      console.error('Failed to add item to cart:', error);
+      alert('Failed to add item to cart.');
+    }
+  };
+
+  return (
+    <button onClick={handleAddToCart}>
+      Add Product to Cart
+    </button>
+  );
+};
+```
+
+Clicking the button will add two units of `product123` to the cart.
+
+### Updating and Removing Items
+
+This example demonstrates updating the quantity of an item in the cart and removing an item from the cart.
+
+```tsx
+const CartActionsComponent = () => {
+  const { updateItem, removeItem } = useCart();
+
+  const handleUpdateItem = async (itemId: string, quantity: number) => {
+    try {
+      await updateItem(itemId, quantity);
+      alert('Item updated in cart!');
+    } catch (error) {
+      console.error('Failed to update item:', error);
+      alert('Failed to update item.');
+    }
+  };
+
+  const handleRemoveItem = async (itemId: string) => {
+    try {
+      await removeItem(itemId);
+      alert('Item removed from cart!');
+    } catch (error) {
+      console.error('Failed to remove item:', error);
+      alert('Failed to remove item.');
+    }
+  };
+
+  return (
+    <div>
+      <button onClick={() => handleUpdateItem('item456', 3)}>Update Item Quantity</button>
+      <button onClick={() => handleRemoveItem('item456')}>Remove Item</button>
+    </div>
+  );
+};
+```
+
+This component provides buttons to update the quantity of an item and remove it from the cart, using `updateItem` and `removeItem` respectively.

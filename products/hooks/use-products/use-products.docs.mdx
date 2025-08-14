@@ -1,0 +1,90 @@
+---
+description: A suite of React hooks for fetching, creating, updating, and deleting product data using a GraphQL API.
+labels: [hook, react, graphql, product, data-fetching]
+---
+
+## Usage
+
+### Listing Products
+
+The `useListProducts` hook fetches a list of products with pagination and filtering options.
+
+```tsx
+const ProductList = () => {
+  const { products, loading, error } = useListProducts({ limit: 10, offset: 0 });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <ul>
+      {products.map(product => (
+        <li key={product.id}>{product.name} - ${product.price}</li>
+      ))}
+    </ul>
+  );
+};
+```
+
+This example demonstrates how to use the `useListProducts` hook to display a list of products. It handles loading and error states, and maps the products to a list of `li` elements.
+
+### Getting a Single Product
+
+The `useGetProduct` hook fetches a single product by its ID.
+
+```tsx
+const ProductDetails = ({ productId }) => {
+  const { product, loading, error } = useGetProduct({ id: productId });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+  if (!product) return <p>Product not found</p>;
+
+  return (
+    <div>
+      <h1>{product.name}</h1>
+      <p>{product.description}</p>
+      <p>Price: ${product.price}</p>
+    </div>
+  );
+};
+```
+
+This example showcases how to use the `useGetProduct` hook to display the details of a single product. It also manages loading, error, and "not found" states.
+
+### Creating a New Product
+
+The `useCreateProduct` hook is used to create a new product.
+
+```tsx
+const NewProductForm = () => {
+  const [createProduct, { loading, error }] = useCreateProduct();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await createProduct({
+        name: 'Sample Product',
+        description: 'A new product',
+        price: 29.99,
+        categoryId: '123'
+      });
+      alert('Product created successfully!');
+    } catch (err) {
+      console.error('Failed to create product', err);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      {/* Form inputs here */}
+      <button type="submit" disabled={loading}>
+        {loading ? 'Creating...' : 'Create Product'}
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </form>
+  );
+};
+```
+
+This example demonstrates how to use the `useCreateProduct` hook within a form to create a new product. It also handles loading and error states.

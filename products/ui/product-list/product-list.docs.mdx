@@ -1,0 +1,40 @@
+---
+description: Displays a list of products in a visually appealing grid layout.
+labels: [ecommerce, product, list, grid]
+---
+
+## Component Usage
+
+The `ProductList` component is designed to display a collection of products in a grid format. It supports various features such as defining the number of columns, displaying a loading state, and handling empty states.
+
+### Basic Product List
+
+This example demonstrates how to render a basic product list with a specified number of columns.
+
+```jsx
+<ProductList 
+  products={mockProducts(6)}
+  columns={3}
+/>
+```
+
+### Different Column Count
+
+This example showcases the flexibility of the `ProductList` component by rendering the products in a grid with a different number of columns.
+
+```jsx
+<ProductList 
+  products={mockProducts(4)}
+  columns={2}
+/>
+```
+
+### Loading State
+
+This example shows how the `ProductList` component can display a loading state while the products are being fetched.
+
+```jsx
+<ProductList 
+  loading={true}
+  columns={3}
+/>

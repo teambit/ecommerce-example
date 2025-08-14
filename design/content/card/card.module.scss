@@ -1,0 +1,133 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--borders-radius-medium);
+  overflow: hidden;
+  transition: transform var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-out),
+              box-shadow var(--interactions-transitions-duration-medium) var(--interactions-transitions-easing-ease-out);
+  background-color: var(--colors-surface-primary);
+  position: relative;
+}
+
+.default {
+  box-shadow: var(--effects-shadows-small);
+}
+
+.elevated {
+  box-shadow: var(--effects-shadows-medium);
+}
+
+.outlined {
+  border: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  box-shadow: none;
+}
+
+.featured {
+  box-shadow: var(--effects-shadows-medium);
+  border-top: 4px solid var(--colors-primary-default);
+}
+
+.interactive {
+  cursor: var(--interactions-cursor-pointer);
+
+  &:hover {
+    transform: var(--interactions-hover-effect-lift);
+    box-shadow: var(--effects-shadows-product-hover);
+  }
+}
+
+.cardHeader {
+  padding: var(--spacing-medium);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--typography-sizes-heading-h4);
+  font-weight: var(--typography-font-weight-semi-bold);
+  color: var(--colors-text-primary);
+}
+
+.cardContent {
+  padding: var(--spacing-medium);
+  flex: 1;
+}
+
+.cardFooter {
+  padding: var(--spacing-medium);
+  border-top: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: var(--products-aspect-ratio);
+}
+
+.cardImageContainer {
+  position: relative;
+  overflow: hidden;
+}
+
+.discountBadge {
+  position: absolute;
+  top: var(--spacing-small);
+  right: var(--spacing-small);
+  background-color: var(--colors-discount-badge);
+  color: var(--colors-discount-text);
+  padding: var(--spacing-xs) var(--spacing-small);
+  border-radius: var(--borders-radius-pill);
+  font-weight: var(--typography-font-weight-bold);
+  font-size: var(--typography-sizes-caption-default);
+  z-index: 1;
+}
+
+.categoryTag {
+  position: absolute;
+  top: var(--spacing-small);
+  left: var(--spacing-small);
+  padding: var(--spacing-xs) var(--spacing-small);
+  border-radius: var(--borders-radius-pill);
+  font-weight: var(--typography-font-weight-medium);
+  font-size: var(--typography-sizes-caption-default);
+  z-index: 1;
+}
+
+.running {
+  background-color: var(--colors-category-running);
+  color: var(--colors-text-inverse);
+}
+
+.basketball {
+  background-color: var(--colors-category-basketball);
+  color: var(--colors-text-inverse);
+}
+
+.training {
+  background-color: var(--colors-category-training);
+  color: var(--colors-text-inverse);
+}
+
+.lifestyle {
+  background-color: var(--colors-category-lifestyle);
+  color: var(--colors-text-inverse);
+}
+
+@media screen and (max-width: 480px) {
+  .cardHeader,
+  .cardContent,
+  .cardFooter {
+    padding: var(--spacing-small);
+  }
+  
+  .cardTitle {
+    font-size: var(--typography-sizes-heading-h5);
+  }
+}

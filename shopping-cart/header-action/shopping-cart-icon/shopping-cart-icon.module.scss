@@ -1,0 +1,123 @@
+.container {
+  position: relative;
+}
+
+.triggerWrapper {
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.cartIcon {
+  color: var(--colors-text-primary);
+}
+
+.dropdownContent {
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.cartDropdown {
+  padding: var(--spacing-default);
+  background-color: var(--colors-surface-primary);
+  border-radius: var(--borders-radius-medium);
+  box-shadow: var(--effects-shadows-medium);
+}
+
+.cartTitle {
+  font-size: var(--typography-sizes-heading-h5);
+  font-weight: var(--typography-font-weight-semi-bold);
+  margin: 0;
+  padding-bottom: var(--spacing-default);
+  border-bottom: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+}
+
+.loading {
+  padding: var(--spacing-medium) 0;
+  text-align: center;
+  color: var(--colors-text-secondary);
+}
+
+.emptyCart {
+  padding: var(--spacing-medium) 0;
+  text-align: center;
+  color: var(--colors-text-secondary);
+}
+
+.itemList {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-default) 0;
+}
+
+.cartItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-small) 0;
+  border-bottom: 1px solid var(--borders-default-color);
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.itemName {
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--colors-text-primary);
+}
+
+.itemQuantity {
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+}
+
+.itemPrice {
+  font-weight: var(--typography-font-weight-semi-bold);
+}
+
+.cartTotal {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-default) 0;
+  margin-top: var(--spacing-small);
+  border-top: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  font-weight: var(--typography-font-weight-bold);
+}
+
+.cartActions {
+  margin-top: var(--spacing-medium);
+  display: flex;
+  justify-content: center;
+}
+
+.viewCartLink {
+  display: inline-block;
+  padding: var(--spacing-small) var(--spacing-medium);
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+  border-radius: var(--borders-radius-small);
+  text-decoration: none;
+  font-weight: var(--typography-font-weight-medium);
+  transition: background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  text-align: center;
+  width: 100%;
+  
+  &:hover {
+    background-color: var(--colors-primary-hover);
+  }
+}

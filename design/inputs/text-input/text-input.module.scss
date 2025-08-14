@@ -1,0 +1,75 @@
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-medium);
+  font-family: var(--typography-font-family);
+}
+
+.label {
+  font-size: var(--typography-sizes-body-default);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--colors-text-primary);
+  margin-bottom: var(--spacing-xs);
+  display: block;
+}
+
+.required {
+  color: var(--colors-status-negative-default);
+  margin-left: var(--spacing-xs);
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: var(--spacing-small);
+  font-size: var(--typography-sizes-body-default);
+  color: var(--colors-text-primary);
+  background-color: var(--colors-surface-primary);
+  border: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  border-radius: var(--borders-radius-medium);
+  transition: 
+    border-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out),
+    box-shadow var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  
+  &:focus {
+    outline: none;
+    border-color: var(--colors-primary-default);
+    box-shadow: 0 0 0 var(--borders-focus-offset) rgba(var(--colors-primary-default), 0.2);
+  }
+  
+  &::placeholder {
+    color: var(--colors-text-secondary);
+    opacity: var(--effects-opacity-faint);
+  }
+}
+
+.disabled {
+  opacity: var(--effects-opacity-disabled);
+  cursor: not-allowed;
+  background-color: var(--colors-surface-secondary);
+}
+
+.inputError {
+  border-color: var(--colors-status-negative-default);
+  
+  &:focus {
+    box-shadow: 0 0 0 var(--borders-focus-offset) rgba(var(--colors-status-negative-default), 0.2);
+  }
+}
+
+.errorMessage {
+  font-size: var(--typography-sizes-caption-default);
+  color: var(--colors-status-negative-default);
+  margin-top: var(--spacing-xs);
+}
+
+@media (max-width: 480px) {
+  .input {
+    padding: calc(var(--spacing-default) * 0.8);
+    font-size: var(--typography-sizes-body-small);
+  }
+}

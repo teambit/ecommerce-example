@@ -1,0 +1,56 @@
+---
+description: Provides API for managing a shopping cart, including adding, updating, and removing items.
+labels: [shopping-cart, aspect, e-commerce]
+---
+
+## Usage Examples
+
+### Adding an Item to the Cart
+
+This example demonstrates how to add a product to the shopping cart.
+
+```graphql
+mutation AddItemToCart {
+  addItemToCart(options: { productId: "123", quantity: 1 }) {
+    id
+    items {
+      productId
+      quantity
+    }
+    total
+  }
+}
+```
+
+### Updating the Quantity of an Item
+
+This example shows how to update the quantity of a specific item in the cart.
+
+```graphql
+mutation UpdateCartItem {
+  updateCartItem(options: { itemId: "456", quantity: 2 }) {
+    id
+    items {
+      productId
+      quantity
+    }
+    total
+  }
+}
+```
+
+### Removing an Item from the Cart
+
+This example illustrates how to remove an item from the shopping cart.
+
+```graphql
+mutation RemoveCartItem {
+  removeCartItem(options: { itemId: "456" }) {
+    id
+    items {
+      productId
+      quantity
+    }
+    total
+  }
+}

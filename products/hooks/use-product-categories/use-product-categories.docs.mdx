@@ -1,0 +1,107 @@
+---
+description: A set of React hooks for fetching, creating, updating, and deleting product categories using a GraphQL API.
+labels: [hook, react, graphql, product categories]
+---
+
+These hooks provide a convenient way to interact with product category data in your application. They include functionalities for listing categories, retrieving a single category, creating, updating, and deleting categories.
+
+## Usage
+
+### Listing Product Categories
+
+This example demonstrates how to use the `useProductCategories` hook to fetch a list of product categories.
+
+```tsx
+import { useProductCategories } from './use-product-categories.js';
+
+const CategoryList = () => {
+  const { data, loading, error } = useProductCategories();
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <ul>
+      {data?.listProductCategories.map((category) => (
+        <li key={category.id}>{category.name}</li>
+      ))}
+    </ul>
+  );
+};
+```
+
+### Creating a New Product Category
+
+This example demonstrates how to use the `useCreateProductCategory` hook to create a new product category.
+
+```tsx
+import { useCreateProductCategory } from './use-product-categories.js';
+import { useState } from 'react';
+
+const CreateCategory = () => {
+  const { createCategory, loading, error } = useCreateProductCategory();
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await createCategory({ name, description });
+      // Optionally, clear the form or display a success message
+      setName('');
+      setDescription('');
+    } catch (err) {
+      // Handle error
+      console.error(err);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        placeholder="Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <textarea
+        placeholder="Description"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />
+      <button type="submit" disabled={loading}>
+        Create Category
+      </button>
+      {error && <p>Error: {error.message}</p>}
+    </form>
+  );
+};
+```
+
+### Deleting a Product Category
+
+This example demonstrates how to use the `useDeleteProductCategory` hook to delete a product category.
+
+```tsx
+import { useDeleteProductCategory } from './use-product-categories.js';
+
+const DeleteCategoryButton = ({ categoryId }) => {
+  const { deleteCategory, loading, error } = useDeleteProductCategory();
+
+  const handleDelete = async () => {
+    try {
+      await deleteCategory(categoryId);
+      // Optionally, refresh the category list or display a success message
+    } catch (err) {
+      // Handle error
+      console.error(err);
+    }
+  };
+
+  return (
+    <button onClick={handleDelete} disabled={loading}>
+      Delete Category
+      {error && <p>Error: {error.message}</p>}
+    </button>
+  );
+};

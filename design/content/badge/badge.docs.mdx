@@ -1,0 +1,40 @@
+---
+description: A versatile badge component for displaying statuses, labels, or categories.
+labels: [status, label, category]
+---
+
+## Basic Badges
+
+Badges can be used to highlight the status of an item or category.
+
+```jsx
+<div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+  <Badge label="New" />
+  <Badge label="Sale" color="error" />
+  <Badge label="Limited Edition" color="accent" />
+  <Badge label="Popular" color="secondary" />
+</div>
+```
+
+## Badge Variants
+
+The `variant` prop changes the visual appearance of the badge.
+
+```jsx
+<div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+  <Badge label="Filled" variant="filled" />
+  <Badge label="Outlined" variant="outlined" />
+  <Badge label="Subtle" variant="subtle" />
+</div>
+```
+
+## Badge Sizes
+
+Control the size of the badge with the `size` prop.
+
+```jsx
+<div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+  <Badge label="Small" size="small" />
+  <Badge label="Medium" size="medium" />
+  <Badge label="Large" size="large" />
+</div>

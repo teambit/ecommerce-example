@@ -1,0 +1,62 @@
+---
+description: Displays a list of products related to a given product, typically based on category or other shared attributes.
+labels: [ecommerce, product, related]
+---
+
+## Component Usage
+
+The `RelatedProducts` component is used to display a list of products that are related to a particular product. These related products are typically determined based on shared attributes such as category or tags. It enhances the shopping experience by helping users discover additional items they might be interested in.
+
+### Basic Example
+
+This example shows how to use the `RelatedProducts` component with a mock product and a set of related products. The component automatically fetches and displays products from the same category as the current product.
+
+```jsx
+<MockProvider
+  mocks={[
+    {
+      request: { query: /products/i },
+      result: { data: { products: mockProducts(4, { categoryId: 'running' }) } },
+    },
+  ]}
+>
+  <RelatedProducts product={mockProduct({ id: '1', categoryId: 'running' })} />
+</MockProvider>
+```
+
+### Custom Title and "View All" Link
+
+You can customize the title of the related products section and the text for the "View All" link. This is useful for tailoring the component to fit the specific context of your application.
+
+```jsx
+<MockProvider
+  mocks={[
+    {
+      request: { query: /products/i },
+      result: { data: { products: mockProducts(4, { categoryId: 'basketball' }) } },
+    },
+  ]}
+>
+  <RelatedProducts
+    product={mockProduct({ id: '2', categoryId: 'basketball' })}
+    title="You might also like"
+    viewAllText="Browse all basketball shoes"
+  />
+</MockProvider>
+```
+
+### Handling Errors
+
+The `RelatedProducts` component gracefully handles errors that may occur when loading related products, displaying an error message to the user.
+
+```jsx
+<MockProvider
+  mocks={[
+    {
+      request: { query: /products/i },
+      result: { errors: [{ message: 'Failed to load related products' }] },
+    },
+  ]}
+>
+  <RelatedProducts product={mockProduct({ id: '3', categoryId: 'training' })} />
+</MockProvider>

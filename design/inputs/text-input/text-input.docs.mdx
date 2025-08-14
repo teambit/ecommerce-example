@@ -1,0 +1,51 @@
+---
+description: A text input component for capturing user input.
+labels: [form, input, text]
+---
+
+## Basic Text Input
+
+A simple text input field for collecting basic textual information.
+
+```jsx
+<TextInput id="basic-input" placeholder="Enter your text here" label="Text Input" />
+```
+
+## Email Input with Label
+
+An email input field with a label, designed for collecting email addresses.
+
+```jsx
+<TextInput 
+  id="email-input"
+  type="email"
+  placeholder="example@email.com"
+  label="Email Address"
+  required
+/>
+```
+
+## Password Input
+
+A password input field for secure password entry.
+
+```jsx
+<TextInput 
+  id="password-input"
+  type="password"
+  placeholder="Enter your password"
+  label="Password"
+/>
+```
+
+## Input with Error
+
+An example of a text input field displaying an error message.
+
+```jsx
+<TextInput 
+  id="error-input"
+  placeholder="Enter your username"
+  label="Username"
+  error="This username is already taken"
+/>

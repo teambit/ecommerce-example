@@ -1,0 +1,75 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  color: var(--colors-text-primary);
+  transition: var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  
+  &:hover {
+    opacity: 0.9;
+    transform: var(--interactions-hover-effect-scale);
+  }
+  
+  &.minimal {
+    .textContainer {
+      display: none;
+    }
+  }
+}
+
+.logoLink {
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.logoSvg {
+  display: block;
+}
+
+.logoOutline {
+  fill: var(--colors-primary-default);
+}
+
+.logoDetail {
+  fill: var(--colors-accent-default);
+}
+
+.logoStrike {
+  stroke: var(--colors-secondary-default);
+}
+
+.logoImage {
+  display: block;
+  object-fit: contain;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--spacing-small);
+}
+
+.name {
+  font-size: var(--typography-sizes-heading-h4);
+  font-weight: var(--typography-font-weight-bold);
+  letter-spacing: var(--typography-letter-spacing-tight);
+  color: var(--colors-primary-default);
+}
+
+.slogan {
+  font-size: var(--typography-sizes-caption-default);
+  font-weight: var(--typography-font-weight-medium);
+  color: var(--colors-text-secondary);
+  letter-spacing: var(--typography-letter-spacing-wide);
+}
+
+@media (max-width: 480px) {
+  .logoContainer:not(.minimal) {
+    .name {
+      font-size: var(--typography-sizes-heading-h5);
+    }
+    
+    .slogan {
+      font-size: var(--typography-sizes-caption-medium);
+    }
+  }
+}

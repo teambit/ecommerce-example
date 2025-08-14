@@ -1,0 +1,27 @@
+---
+description: Admin component for creating new products with form validation and category selection.
+labels: [admin, product, form, create]
+---
+
+## Basic Usage
+
+This example demonstrates the basic usage of the `CreateProduct` component within an admin context. It renders a form with fields for product name, description, price, image URL, and category selection. It requires the user to be logged in as an admin to access the form.
+
+```jsx
+<CreateProduct />
+```
+
+## Loading Categories State
+
+This example demonstrates the `CreateProduct` component when it is in a loading state, specifically while fetching product categories. During this state, the category select list is disabled, and a loading message is displayed to the user.
+
+```jsx
+<CreateProduct />
+```
+
+## Non-Admin User Access
+
+This example demonstrates the `CreateProduct` component when a non-admin user tries to access it. When a non-admin user is logged in, the component displays an access denied message, restricting access to the product creation form.
+
+```jsx
+<CreateProduct />

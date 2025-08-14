@@ -1,0 +1,59 @@
+---
+description: A versatile and accessible paragraph component for consistent typography.
+labels: [typography, paragraph, text, atomic]
+---
+
+## Component usage
+
+Use the component to display text:
+
+```jsx
+<Paragraph>
+  Experience ultimate comfort with our new Air Cloud running shoes.
+</Paragraph>
+```
+
+### Paragraph Sizes
+
+Different sizes can be used to create visual hierarchy:
+
+```jsx
+<div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-medium)' }}>
+  <Paragraph size="small">
+    Small: Lightweight construction with no-sew overlays for durability and support.
+  </Paragraph>
+  <Paragraph size="default">
+    Default: Featuring our patented React foam technology for a responsive feel with every step.
+  </Paragraph>
+  <Paragraph size="large">
+    Large: The specially designed traction pattern provides stability on various surfaces.
+  </Paragraph>
+</div>
+```
+
+### Paragraph Alignments
+
+Different alignments can be used to create visual appealing layouts:
+
+```jsx
+ <div style={{ 
+    display: 'flex', 
+    flexDirection: 'column', 
+    gap: 'var(--spacing-medium)',
+    backgroundColor: 'var(--colors-surface-primary)',
+    padding: 'var(--spacing-medium)',
+    borderRadius: 'var(--borders-radius-medium)'
+  }}>
+    <Paragraph align="left">
+      Left aligned: Our new collection features the latest innovations in sports footwear technology.
+    </Paragraph>
+    <Paragraph align="center">
+      Center aligned: Limited edition designs available exclusively online.
+    </Paragraph>
+    <Paragraph align="right">
+      Right aligned: Free shipping on orders over $100.
+    </Paragraph>
+    <Paragraph align="justify">
+      Justify aligned: Our commitment to sustainability means we use recycled materials in all our premium sports shoes. From the outer sole to the laces, we've reimagined athletic footwear with the environment in mind, without compromising on performance or style.
+    </Paragraph>
+  </div>

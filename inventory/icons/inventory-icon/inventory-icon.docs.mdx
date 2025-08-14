@@ -1,0 +1,37 @@
+---
+description: A versatile icon component representing an inventory.
+labels: [icon, inventory, ui]
+---
+
+## Basic Inventory Icon
+
+A simple example of rendering the `InventoryIcon` with default settings.
+
+```jsx
+<InventoryIcon />
+```
+
+## Custom Size
+
+You can adjust the size of the `InventoryIcon` using the `size` prop. This example demonstrates different sizes.
+
+```jsx
+<div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+  <InventoryIcon size={16} />
+  <InventoryIcon size={24} />
+  <InventoryIcon size={32} />
+  <InventoryIcon size={48} />
+</div>
+```
+
+## Custom Color
+
+The color of the `InventoryIcon` can be changed using the `style` prop to apply inline styles.
+
+```jsx
+<div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+  <InventoryIcon style={{ color: '#3498db' }} />
+  <InventoryIcon style={{ color: '#e74c3c' }} />
+  <InventoryIcon style={{ color: '#2ecc71' }} />
+  <InventoryIcon style={{ color: '#f39c12' }} />
+</div>

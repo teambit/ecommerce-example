@@ -1,0 +1,107 @@
+---
+description: A theme providing design tokens for a sports shoes e-commerce platform, supporting light and dark modes.
+labels: [react, design, theme, ecommerce]
+---
+
+## Get Started
+
+To use the Shop Online theme in your app, install the theme and wrap your application:
+
+```bash
+$ bit install @your-org/design.shop-online-theme
+```
+
+Alternatively, use PNPM or NPM:
+
+```
+$ npm install @your-org/design.shop-online-theme
+```
+
+```jsx
+import { ShopOnlineTheme } from '@your-org/design.shop-online-theme';
+
+export function MyApp() {
+  return (
+    <ShopOnlineTheme>
+      <Homepage />
+    </ShopOnlineTheme>
+  );
+}
+```
+
+## Theme Switch Demo
+
+Demonstrates the theme with a button to switch between light and dark modes.
+
+```jsx
+<ShopOnlineTheme>
+  <div style={{ padding: '20px', textAlign: 'center' }}>
+    <h1>Shop Online Theme</h1>
+    <p>This theme provides design tokens for a sports shoes e-commerce platform.</p>
+    <div style={{ 
+      display: 'flex', 
+      gap: '20px', 
+      justifyContent: 'center', 
+      marginTop: '20px' 
+    }}>
+      <button style={{ 
+        padding: '10px 20px', 
+        backgroundColor: 'var(--colors-primary-default)', 
+        color: 'white', 
+        border: 'none', 
+        borderRadius: 'var(--borders-radius-small)',
+        cursor: 'pointer'
+      }}>
+        Shop Now
+      </button>
+      <button style={{ 
+        padding: '10px 20px', 
+        backgroundColor: 'var(--colors-secondary-default)', 
+        color: 'white', 
+        border: 'none', 
+        borderRadius: 'var(--borders-radius-small)',
+        cursor: 'pointer'
+      }}>
+        View Collection
+      </button>
+    </div>
+  </div>
+</ShopOnlineTheme>
+```
+
+## Category Color Demo
+
+Showcases how to use category-specific colors defined in the theme.
+
+```jsx
+<ShopOnlineTheme>
+  <div style={{ padding: '20px' }}>
+    <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Shop By Category</h2>
+    <div style={{ 
+      display: 'flex', 
+      justifyContent: 'space-around', 
+      flexWrap: 'wrap', 
+      gap: '15px' 
+    }}>
+      {[
+        { name: 'Running', color: 'var(--colors-category-running)' },
+        { name: 'Basketball', color: 'var(--colors-category-basketball)' },
+        { name: 'Training', color: 'var(--colors-category-training)' },
+        { name: 'Lifestyle', color: 'var(--colors-category-lifestyle)' }
+      ].map((category) => (
+        <div key={category.name} style={{ 
+          backgroundColor: category.color, 
+          color: 'white', 
+          padding: '40px 30px', 
+          borderRadius: 'var(--borders-radius-medium)',
+          textAlign: 'center',
+          minWidth: '150px',
+          boxShadow: 'var(--effects-shadows-medium)'
+        }}>
+          <h3>{category.name}</h3>
+          <p style={{ marginTop: '10px' }}>View Collection</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</ShopOnlineTheme>

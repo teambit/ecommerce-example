@@ -1,0 +1,45 @@
+---
+description: An icon representing an order or purchase. Commonly used in order-related interfaces, checkout pages, and order history sections.
+labels: [icon, order, purchase]
+---
+
+## Basic Order Icon
+
+This example shows the default rendering of the `OrderIcon` component.
+
+```jsx
+<OrderIcon />
+```
+
+## Custom Size and Color
+
+The `OrderIcon` component can be customized with different sizes and colors.
+
+```jsx
+<div style={{ display: 'flex', gap: 'var(--spacing-medium)', alignItems: 'center' }}>
+  <OrderIcon size={16} color="var(--colors-primary-default)" />
+  <OrderIcon size={24} color="var(--colors-secondary-default)" />
+  <OrderIcon size={32} color="var(--colors-accent-default)" />
+  <OrderIcon size={48} color="var(--colors-status-positive-default)" />
+</div>
+```
+
+## Created Order Icon
+
+This example showcases the usage of a created order icon component with customized styling.
+
+```jsx
+<div style={{ 
+  display: 'flex', 
+  padding: 'var(--spacing-medium)',
+  background: 'var(--colors-surface-secondary)',
+  borderRadius: 'var(--borders-radius-medium)',
+  gap: 'var(--spacing-medium)',
+  boxShadow: 'var(--effects-shadows-small)'
+}}>
+  <orderIcon size={36} color="var(--colors-primary-default)" />
+  <div>
+    <h3 style={{ margin: 0, color: 'var(--colors-text-primary)' }}>Order Created</h3>
+    <p style={{ margin: 0, color: 'var(--colors-text-secondary)' }}>Your order has been successfully placed</p>
+  </div>
+</div>

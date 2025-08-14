@@ -1,0 +1,78 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+}
+
+.label {
+  font-size: var(--typography-sizes-body-small);
+  color: var(--colors-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  font-weight: var(--typography-font-weight-medium);
+}
+
+.form {
+  display: flex;
+  gap: var(--spacing-small);
+}
+
+.input {
+  flex: 1;
+  padding: var(--spacing-xs) var(--spacing-small);
+  border: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  border-radius: var(--borders-radius-small);
+  font-size: var(--typography-sizes-body-default);
+  background-color: var(--colors-surface-background);
+  color: var(--colors-text-primary);
+  transition: border-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+  
+  &:hover, &:focus {
+    border-color: var(--colors-primary-hover);
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: var(--colors-primary-default);
+    box-shadow: 0 0 0 2px rgba(var(--colors-primary-default), 0.2);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.submitButton {
+  padding: var(--spacing-xs) var(--spacing-small);
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+  border: none;
+  border-radius: var(--borders-radius-small);
+  font-weight: var(--typography-font-weight-medium);
+  cursor: var(--interactions-cursor-pointer);
+  transition: background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+  
+  &:hover {
+    background-color: var(--colors-primary-hover);
+  }
+  
+  &:disabled {
+    background-color: var(--colors-text-secondary);
+    opacity: var(--effects-opacity-disabled);
+    cursor: var(--interactions-cursor-disabled);
+  }
+}
+
+.clearButton {
+  padding: var(--spacing-xs) var(--spacing-small);
+  background-color: transparent;
+  color: var(--colors-text-primary);
+  border: var(--borders-default-width) var(--borders-default-style) var(--borders-default-color);
+  border-radius: var(--borders-radius-small);
+  cursor: var(--interactions-cursor-pointer);
+  transition: background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-in-out);
+  
+  &:hover {
+    background-color: var(--colors-surface-secondary);
+  }
+}

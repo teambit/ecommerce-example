@@ -1,0 +1,48 @@
+.notFoundContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: var(--spacing-large);
+  text-align: center;
+  background-color: var(--colors-surface-background);
+}
+
+.image {
+  max-width: 300px;
+  margin-bottom: var(--spacing-large);
+}
+
+.heading {
+  margin-bottom: var(--spacing-default);
+  color: var(--colors-text-primary);
+}
+
+.description {
+  max-width: 600px;
+  margin-bottom: var(--spacing-large);
+}
+
+.homeLink {
+  display: inline-block;
+  padding: var(--spacing-default) var(--spacing-large);
+  background-color: var(--colors-primary-default);
+  color: var(--colors-text-inverse) !important;
+  border-radius: var(--borders-radius-medium);
+  transition: background-color var(--interactions-transitions-duration-fast) var(--interactions-transitions-easing-ease-out);
+  font-weight: var(--typography-font-weight-medium);
+  box-shadow: var(--effects-shadows-small);
+}
+
+.homeLink:hover {
+  background-color: var(--colors-primary-hover);
+  box-shadow: var(--effects-shadows-medium);
+  transform: translateY(-2px);
+}
+
+.animationContainer {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--spacing-large);
+}
